@@ -72,6 +72,12 @@
         "image": "./images/robotics.jpg",
         "href": "./projects/robotics.html",
         "color": "#e8e3d4"
+      },
+      {
+        "title": "Fake",
+        "image": "./images/robotics.jpg",
+        "href": "./projects/robotics.html",
+        "color": "#e8e3d4"
       }
     ]
   }
