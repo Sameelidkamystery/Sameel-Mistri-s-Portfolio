@@ -943,7 +943,7 @@
     async function start() {
       let content;
       try {
-        const response = await fetch("./content.json");
+        const response = await fetch("./content.json", {cache: "no-store"});
         if (!response.ok) throw new Error("HTTP " + response.status);
         content = await response.json();
       } catch (error) {
