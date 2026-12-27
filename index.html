@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sameel Mistri's portfolio — industrial and systems engineering, software, and data analysis.">
-  <title>Sameel Mistri's Portfolio</title>
+  <meta name="description" content="">
+  <title></title>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
@@ -220,28 +220,6 @@
       z-index: -1;
     }
     .portrait-box::after { width: 108%; }
-
-    .portrait-placeholder {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      color: #52656c;
-    }
-
-    .portrait-placeholder strong {
-      display: grid;
-      place-items: center;
-      width: 128px;
-      height: 128px;
-      border: 1px solid #84949a;
-      border-radius: 50%;
-      font-weight: 400;
-      font-size: 45px;
-      letter-spacing: -.06em;
-    }
-
-    .portrait-placeholder small { font-size: 13px; }
 
     .portrait-box img {
       width: 100%;
@@ -470,23 +448,6 @@
       border-right: 0;
     }
 
-    .project-placeholder {
-      display: grid;
-      place-items: center;
-      gap: 8px;
-      color: #354e58;
-      font-size: 12px;
-      opacity: .8;
-    }
-
-    .project-placeholder svg {
-      width: 38px;
-      height: 38px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.3;
-    }
-
     .project-image img {
       position: absolute;
       inset: 0;
@@ -530,8 +491,6 @@
     }
 
     .project-link:hover { color: #947032; }
-
-    [aria-disabled="true"] { cursor: default; }
 
     .site-footer {
       border-top: 1px solid var(--line);
@@ -586,25 +545,12 @@
   <!-- TOP BAR -->
   <header class="site-header">
     <nav class="nav" aria-label="Main navigation">
-      <div class="nav-pages">
-        <a href="#home" class="active" aria-current="page">Home</a>
-        <a data-link="resume">Resume</a>
-      </div>
+      <div class="nav-pages"></div>
 
-      <a href="#home" class="brand">Sameel Mistri's Portfolio</a>
+      <a href="#home" class="brand"></a>
 
-      <div class="nav-socials">
-        <a data-link="linkedin" class="icon-link" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20.5 2H3.5A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9h3v10ZM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5.3c0-1.4-.5-2.3-1.7-2.3-1.4 0-2.3 1-2.3 2.7V19H9V9h2.8v1.4A3.6 3.6 0 0 1 15 8.6c2.4 0 4 1.5 4 4.8V19Z"/>
-          </svg>
-        </a>
-        <a data-link="github" class="icon-link" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.45-1.11-1.45-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.64-1.33-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5 0c1.9-1.3 2.74-1.03 2.74-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.72c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/>
-          </svg>
-        </a>
-      </div>
+      <div class="nav-socials"></div>
+
       <button class="menu-toggle" type="button" aria-label="Open menu"
               aria-controls="mobile-menu" aria-expanded="false" aria-haspopup="dialog">
         <span aria-hidden="true"></span>
@@ -622,34 +568,25 @@
   <main class="homepage-grid">
 
     <!-- BOX 1: PERSONAL PHOTO -->
-    <section class="portrait-box" aria-label="Photo of Sameel Mistri">
-      <div class="portrait-placeholder" aria-hidden="true">
-        <strong>SM</strong>
-        <small>Personal photo</small>
-      </div>
-      <img id="portrait" alt="Sameel Mistri">
+    <section class="portrait-box" aria-label="Photo">
+      <img id="portrait" alt="">
     </section>
 
     <!-- BOX 2: INTRODUCTION -->
     <section class="intro-box" aria-labelledby="intro-heading">
-      <h1 id="intro-heading">I’m Sameel Mistri, <span class="accent">an Industrial Engineer.</span></h1>
-      <p>I am currently a student at Georgia Tech, studying Industrial and Systems Engineering and exploring how data, technology, and engineering can solve real-world problems.</p>
+      <h1 id="intro-heading"></h1>
+      <p id="intro-text"></p>
       <a href="#projects" class="scroll-link">
-        Scroll to see my projects <span class="scroll-wheel" aria-hidden="true"></span>
+        <span id="scroll-text"></span> <span class="scroll-wheel" aria-hidden="true"></span>
       </a>
 
-      <div class="intro-links">
-        <a data-link="linkedin" class="button primary">LinkedIn <span aria-hidden="true">↗</span></a>
-        <a data-link="resume" class="button secondary">Resume <span aria-hidden="true">↗</span></a>
-      </div>
+      <div class="intro-links"></div>
     </section>
 
     <!-- BOX 3: INFINITE HORIZONTAL PROJECT CAROUSEL -->
     <section class="projects-box" id="projects" aria-label="Projects">
       <div class="carousel-shell">
-        <div id="project-track" class="project-track" tabindex="0" role="region" aria-label="Projects carousel">
-          <!-- Project cards are generated from the array below. -->
-        </div>
+        <div id="project-track" class="project-track" tabindex="0" role="region" aria-label="Projects carousel"></div>
         <button type="button" class="motion-toggle" hidden aria-label="Pause slideshow"></button>
         <div class="carousel-controls" id="carousel-controls">
           <button id="prev" type="button" aria-label="Previous project" aria-controls="project-track">←</button>
@@ -659,55 +596,23 @@
     </section>
   </main>
 
-  <footer class="site-footer">© <span id="year"></span> Sameel Mistri</footer>
+  <footer class="site-footer">© <span id="year"></span> <span id="footer-name"></span></footer>
 
   <script>
-    // ==========================================================
-    // EDIT YOUR PORTFOLIO HERE
-    // ==========================================================
-    const portfolio = {
-      photo: "./images/sameel-mistri.jpg",
-      // Replace the empty strings with your actual profile URLs.
-      linkedin: "",
-      github: "",
-      resume: "./resume.pdf",
-      slideInterval: 5500, // Milliseconds between projects. Set to 0 for manual navigation.
+    // Milliseconds between projects. Set to 0 for manual navigation.
+    const slideInterval = 5500;
 
-      // Add, remove, or reorder projects by editing this array.
-      // The carousel adjusts automatically to the screen width.
-      projects: [
-        {
-          title: "AI Spreadsheet Summarizer",
-          image: "./images/apparity.jpg",
-          link: "./projects/apparity.html",
-          color: "#dce6e5"
-        },
-        {
-          title: "Owner’s Packet Visualizer",
-          image: "./images/owners-packet.jpg",
-          link: "./projects/owners-packet.html",
-          color: "#e6e2d8"
-        },
-        {
-          title: "Data Center Electricity Analysis",
-          image: "./images/data-center.jpg",
-          link: "./projects/data-center.html",
-          color: "#dce2eb"
-        },
-        {
-          title: "Circuit Runners Robotics",
-          image: "./images/robotics.jpg",
-          link: "./projects/robotics.html",
-          color: "#e8e3d4"
-        }
-      ]
+    // Icon shapes for the social links in content.json.
+    const icons = {
+      linkedin: '<path d="M20.5 2H3.5A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9h3v10ZM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5.3c0-1.4-.5-2.3-1.7-2.3-1.4 0-2.3 1-2.3 2.7V19H9V9h2.8v1.4A3.6 3.6 0 0 1 15 8.6c2.4 0 4 1.5 4 4.8V19Z"/>',
+      github: '<path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.45-1.11-1.45-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.64-1.33-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5 0c1.9-1.3 2.74-1.03 2.74-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.72c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/>'
     };
 
-    // ==========================================================
-    // PAGE LOGIC — no need to edit below unless changing behavior
-    // ==========================================================
+    const menu = document.getElementById("mobile-menu");
+    const toggle = document.querySelector(".menu-toggle");
+    const smallScreen = matchMedia("(max-width: 720px)");
 
-    // A placeholder remains visible until its image loads successfully.
+    // Images fade in when they load. If an image fails, the background shows.
     function loadImage(image, src) {
       if (!src) return;
       image.addEventListener("load", () => image.classList.add("loaded"));
@@ -715,33 +620,89 @@
       image.src = src;
     }
 
-    // Connect each navigation button to the settings above.
-    document.querySelectorAll("[data-link]").forEach(link => {
-      const key = link.dataset.link;
-      const url = portfolio[key];
-
-      if (url) {
-        link.href = url;
-        if (key === "linkedin" || key === "github") {
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-        }
-      } else {
-        link.setAttribute("aria-disabled", "true");
-        link.title = "Add your " + key + " URL in the portfolio settings.";
+    // External links open in a new tab.
+    function external(link) {
+      if (/^https?:/i.test(link.getAttribute("href") || "")) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
       }
-    });
+      return link;
+    }
 
-    loadImage(document.getElementById("portrait"), portfolio.photo);
+    function renderContent(content) {
+      document.title = content.title;
+      const description = document.querySelector('meta[name="description"]');
+      if (description) description.setAttribute("content", content.description);
 
-    // Reuse the desktop links so both menus share the same URLs and icons.
-    const menu = document.getElementById("mobile-menu");
-    const toggle = document.querySelector(".menu-toggle");
-    const smallScreen = matchMedia("(max-width: 720px)");
-    menu.querySelector("nav").append(
-      document.querySelector(".nav .nav-pages").cloneNode(true),
-      document.querySelector(".nav .nav-socials").cloneNode(true)
-    );
+      // Top bar links
+      const pages = document.querySelector(".nav .nav-pages");
+      content.nav.forEach((item, index) => {
+        const link = document.createElement("a");
+        link.href = item.href;
+        external(link);
+        link.textContent = item.label;
+        if (index === 0) {
+          link.classList.add("active");
+          link.setAttribute("aria-current", "page");
+        }
+        pages.append(link);
+      });
+
+      document.querySelector(".brand").textContent = content.brand;
+
+      const socials = document.querySelector(".nav .nav-socials");
+      content.socials.forEach(social => {
+        const link = document.createElement("a");
+        link.className = "icon-link";
+        link.href = social.href;
+        external(link);
+        link.setAttribute("aria-label", social.name);
+        link.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (icons[social.icon] || "") + "</svg>";
+        socials.append(link);
+      });
+
+      // The mobile menu reuses the top bar links.
+      menu.querySelector("nav").append(
+        pages.cloneNode(true),
+        socials.cloneNode(true)
+      );
+
+      // Photo
+      const portrait = document.getElementById("portrait");
+      portrait.alt = content.photo.alt;
+      document.querySelector(".portrait-box").setAttribute("aria-label", "Photo of " + content.name);
+      loadImage(portrait, content.photo.src);
+
+      // Introduction
+      const heading = document.getElementById("intro-heading");
+      heading.append(content.intro.heading + " ");
+      const accent = document.createElement("span");
+      accent.className = "accent";
+      accent.textContent = content.intro.accent;
+      heading.append(accent);
+
+      document.getElementById("intro-text").textContent = content.intro.text;
+      document.getElementById("scroll-text").textContent = content.intro.scrollLink;
+
+      const introLinks = document.querySelector(".intro-links");
+      content.intro.buttons.forEach(button => {
+        const link = document.createElement("a");
+        link.className = "button " + (button.style || "secondary");
+        link.href = button.href;
+        external(link);
+        link.append(button.label, " ");
+        const arrow = document.createElement("span");
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "↗";
+        link.append(arrow);
+        introLinks.append(link);
+      });
+
+      // Footer
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document.getElementById("footer-name").textContent = content.name;
+    }
+
     toggle.addEventListener("click", () => {
       if (menu.open) return;
       document.documentElement.classList.add("menu-open");
@@ -761,233 +722,239 @@
       if (!smallScreen.matches && menu.open) menu.close();
     });
 
-    const track = document.getElementById("project-track");
+    function setupCarousel(projects, learnMore) {
+      const track = document.getElementById("project-track");
 
-    const projectCount = portfolio.projects.length;
-    const copies = projectCount > 1 ? 3 : 1;
+      const projectCount = projects.length;
+      const copies = projectCount > 1 ? 3 : 1;
 
-    function createProjectCard(project, isClone, projectIndex) {
-      const card = document.createElement("article");
-      card.className = "project-card";
-      card.dataset.projectIndex = projectIndex;
-      card.style.setProperty("--project-color", project.color || "#e3e7e2");
+      function createProjectCard(project, isClone, projectIndex) {
+        const card = document.createElement("article");
+        card.className = "project-card";
+        card.dataset.projectIndex = projectIndex;
+        if (project.color) card.style.setProperty("--project-color", project.color);
 
-      const imageArea = document.createElement("div");
-      imageArea.className = "project-image";
-      imageArea.innerHTML = `
-        <div class="project-placeholder" aria-hidden="true">
-          <svg viewBox="0 0 28 28">
-            <rect x="2.5" y="4.5" width="23" height="19" rx="2"/>
-            <circle cx="9" cy="10.5" r="2.2"/>
-            <path d="m3 20 7-6 4.5 4 5-6 6 6"/>
-          </svg>
-          Project photo
-        </div>
-      `;
+        const imageArea = document.createElement("div");
+        imageArea.className = "project-image";
 
-      const image = document.createElement("img");
-      image.alt = "";
-      image.loading = "lazy";
-      imageArea.appendChild(image);
-      loadImage(image, project.image);
+        const image = document.createElement("img");
+        image.alt = "";
+        image.loading = "lazy";
+        imageArea.appendChild(image);
+        loadImage(image, project.image);
 
-      const content = document.createElement("div");
-      content.className = "project-content";
+        const content = document.createElement("div");
+        content.className = "project-content";
 
-      const title = document.createElement("h3");
-      title.textContent = project.title;
+        const title = document.createElement("h3");
+        title.textContent = project.title;
 
-      const link = document.createElement("a");
-      link.className = "project-link";
-      link.textContent = "Learn more ↗";
-      link.setAttribute("aria-label", "Learn more about " + project.title);
-
-      if (project.link) {
-        link.href = project.link;
-      } else {
-        link.setAttribute("aria-disabled", "true");
-      }
-
-      // Clones are visual only: do not repeat them in the keyboard tab order.
-      if (isClone) {
-        card.setAttribute("aria-hidden", "true");
-        link.tabIndex = -1;
-      }
-
-      content.append(title, link);
-      card.append(imageArea, content);
-      return card;
-    }
-
-    for (let copy = 0; copy < copies; copy++) {
-      portfolio.projects.forEach((project, index) => {
-        track.appendChild(createProjectCard(project, copies > 1 && copy !== 1, index));
-      });
-    }
-
-    const cards = Array.from(track.children);
-    const previous = document.getElementById("prev");
-    const next = document.getElementById("next");
-    const controls = document.getElementById("carousel-controls");
-    controls.hidden = projectCount < 2;
-
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const playback = document.querySelector(".motion-toggle");
-    const shell = document.querySelector(".carousel-shell");
-    let current = copies > 1 ? projectCount : 0;
-    let frame = 0, settleTimer, autoplayTimer;
-    let paused = reduced.matches, visible = false, hovering = false;
-    let queued = 0, touching = false;
-    playback.hidden = projectCount < 2 || !portfolio.slideInterval;
-
-    // Measure card centers, independent of the scale effect on the previews.
-    function step() {
-      if (projectCount < 2) return 1;
-      const a = cards[0].getBoundingClientRect(), b = cards[1].getBoundingClientRect();
-      return b.left + b.width / 2 - a.left - a.width / 2;
-    }
-    function nearest() {
-      return Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / step())));
-    }
-    function focusCard(index) {
-      current = index;
-      cards.forEach((card, i) => {
-        card.classList.toggle("is-focused", i === index);
-        card.inert = i !== index;
-      });
-    }
-    function center(index) {
-      if (!cards.length) return;
-      const middle = projectCount > 1 ? projectCount + index % projectCount : 0;
-      track.classList.add("recentering");
-      focusCard(middle);
-      track.scrollLeft = middle * step();
-      track.classList.remove("sliding");
-      // Apply the identical middle copy without a second fade at the seam.
-      void track.offsetWidth;
-      track.classList.remove("recentering");
-    }
-
-    function schedule() {
-      clearTimeout(autoplayTimer);
-      playback.classList.toggle("paused", paused);
-      playback.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
-      if (paused || playback.hidden || hovering || touching || !visible ||
-          document.hidden || menu.open || frame || track.contains(document.activeElement)) return;
-      autoplayTimer = setTimeout(() => move(1), portfolio.slideInterval);
-    }
-
-    function move(direction) {
-      if (projectCount < 2) return;
-      clearTimeout(settleTimer);
-      clearTimeout(autoplayTimer);
-      if (frame) { queued += direction; return; }
-      const from = nearest();
-      if (from < projectCount || from >= 2 * projectCount) center(from);
-      const destination = nearest() + direction;
-      const start = track.scrollLeft, end = destination * step();
-      const started = performance.now();
-      track.classList.add("sliding");
-      focusCard(destination);
-      function animate(now) {
-        const t = reduced.matches ? 1 : Math.min(1, Math.max(0, (now - started) / 560));
-        const eased = t * t * (3 - 2 * t);
-        track.scrollLeft = start + (end - start) * eased;
-        if (t < 1) {
-          frame = requestAnimationFrame(animate);
-          return;
+        const link = document.createElement("a");
+        link.className = "project-link";
+        link.textContent = learnMore + " ↗";
+        link.setAttribute("aria-label", learnMore + " about " + project.title);
+        if (project.href) {
+          link.href = project.href;
+          external(link);
+        } else {
+          link.setAttribute("aria-disabled", "true");
         }
-        frame = 0;
-        center(destination);
-        if (queued) {
-          const nextDirection = Math.sign(queued);
-          queued -= nextDirection;
-          move(nextDirection);
-        } else schedule();
-      }
-      frame = requestAnimationFrame(animate);
-    }
 
-    function interrupt() {
-      clearTimeout(settleTimer);
-      cancelAnimationFrame(frame);
-      queued = frame = 0;
-      track.classList.remove("sliding");
-    }
-    function settle() {
-      if (frame || touching) return;
-      center(nearest());
-      schedule();
-    }
-    function manual(direction) {
-      paused = true;
-      schedule();
-      move(direction);
-    }
-    previous.addEventListener("click", () => manual(-1));
-    next.addEventListener("click", () => manual(1));
-    playback.addEventListener("click", () => {
-      paused = !paused;
-      hovering = false;
-      schedule();
-    });
-    track.addEventListener("keydown", event => {
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-      event.preventDefault();
-      if (event.repeat) return;
-      track.focus({preventScroll: true});
-      manual(event.key === "ArrowLeft" ? -1 : 1);
-    });
-    track.addEventListener("scroll", () => {
-      if (frame) return;
-      const index = nearest();
-      if (index !== current) focusCard(index);
-      clearTimeout(settleTimer);
-      settleTimer = setTimeout(settle, 160);
-    }, {passive: true});
-    track.addEventListener("touchstart", () => {
-      touching = true;
-      interrupt();
-      schedule();
-    }, {passive: true});
-    function release() {
-      touching = false;
-      clearTimeout(settleTimer);
-      settleTimer = setTimeout(settle, 180);
-    }
-    track.addEventListener("touchend", release);
-    track.addEventListener("touchcancel", release);
-    track.addEventListener("wheel", event => {
-      if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.shiftKey) {
-        interrupt();
-        paused = true;
+        // Clones are visual only: do not repeat them in the keyboard tab order.
+        if (isClone) {
+          card.setAttribute("aria-hidden", "true");
+          link.tabIndex = -1;
+        }
+
+        content.append(title, link);
+        card.append(imageArea, content);
+        return card;
+      }
+
+      for (let copy = 0; copy < copies; copy++) {
+        projects.forEach((project, index) => {
+          track.appendChild(createProjectCard(project, copies > 1 && copy !== 1, index));
+        });
+      }
+
+      const cards = Array.from(track.children);
+      const previous = document.getElementById("prev");
+      const next = document.getElementById("next");
+      const controls = document.getElementById("carousel-controls");
+      controls.hidden = projectCount < 2;
+
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      const playback = document.querySelector(".motion-toggle");
+      const shell = document.querySelector(".carousel-shell");
+      let current = copies > 1 ? projectCount : 0;
+      let frame = 0, settleTimer, autoplayTimer;
+      let paused = reduced.matches, visible = false, hovering = false;
+      let queued = 0, touching = false;
+      playback.hidden = projectCount < 2 || !slideInterval;
+
+      // Measure card centers, independent of the scale effect on the previews.
+      function step() {
+        if (projectCount < 2) return 1;
+        const a = cards[0].getBoundingClientRect(), b = cards[1].getBoundingClientRect();
+        return b.left + b.width / 2 - a.left - a.width / 2;
+      }
+      function nearest() {
+        return Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / step())));
+      }
+      function focusCard(index) {
+        current = index;
+        cards.forEach((card, i) => {
+          card.classList.toggle("is-focused", i === index);
+          card.inert = i !== index;
+        });
+      }
+      function center(index) {
+        if (!cards.length) return;
+        const middle = projectCount > 1 ? projectCount + index % projectCount : 0;
+        track.classList.add("recentering");
+        focusCard(middle);
+        track.scrollLeft = middle * step();
+        track.classList.remove("sliding");
+        // Apply the identical middle copy without a second fade at the seam.
+        void track.offsetWidth;
+        track.classList.remove("recentering");
+      }
+
+      function schedule() {
+        clearTimeout(autoplayTimer);
+        playback.classList.toggle("paused", paused);
+        playback.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+        if (paused || playback.hidden || hovering || touching || !visible ||
+            document.hidden || menu.open || frame || track.contains(document.activeElement)) return;
+        autoplayTimer = setTimeout(() => move(1), slideInterval);
+      }
+
+      function move(direction) {
+        if (projectCount < 2) return;
+        clearTimeout(settleTimer);
+        clearTimeout(autoplayTimer);
+        if (frame) { queued += direction; return; }
+        const from = nearest();
+        if (from < projectCount || from >= 2 * projectCount) center(from);
+        const destination = nearest() + direction;
+        const start = track.scrollLeft, end = destination * step();
+        const started = performance.now();
+        track.classList.add("sliding");
+        focusCard(destination);
+        function animate(now) {
+          const t = reduced.matches ? 1 : Math.min(1, Math.max(0, (now - started) / 560));
+          const eased = t * t * (3 - 2 * t);
+          track.scrollLeft = start + (end - start) * eased;
+          if (t < 1) {
+            frame = requestAnimationFrame(animate);
+            return;
+          }
+          frame = 0;
+          center(destination);
+          if (queued) {
+            const nextDirection = Math.sign(queued);
+            queued -= nextDirection;
+            move(nextDirection);
+          } else schedule();
+        }
+        frame = requestAnimationFrame(animate);
+      }
+
+      function interrupt() {
+        clearTimeout(settleTimer);
+        cancelAnimationFrame(frame);
+        queued = frame = 0;
+        track.classList.remove("sliding");
+      }
+      function settle() {
+        if (frame || touching) return;
+        center(nearest());
         schedule();
       }
-    }, {passive: true});
+      function manual(direction) {
+        paused = true;
+        schedule();
+        move(direction);
+      }
+      previous.addEventListener("click", () => manual(-1));
+      next.addEventListener("click", () => manual(1));
+      playback.addEventListener("click", () => {
+        paused = !paused;
+        hovering = false;
+        schedule();
+      });
+      track.addEventListener("keydown", event => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        if (event.repeat) return;
+        track.focus({preventScroll: true});
+        manual(event.key === "ArrowLeft" ? -1 : 1);
+      });
+      track.addEventListener("scroll", () => {
+        if (frame) return;
+        const index = nearest();
+        if (index !== current) focusCard(index);
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(settle, 160);
+      }, {passive: true});
+      track.addEventListener("touchstart", () => {
+        touching = true;
+        interrupt();
+        schedule();
+      }, {passive: true});
+      function release() {
+        touching = false;
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(settle, 180);
+      }
+      track.addEventListener("touchend", release);
+      track.addEventListener("touchcancel", release);
+      track.addEventListener("wheel", event => {
+        if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.shiftKey) {
+          interrupt();
+          paused = true;
+          schedule();
+        }
+      }, {passive: true});
 
-    // Begin on the first project and only advance while it is in view.
-    center(current);
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting && entry.intersectionRatio >= .35;
-      schedule();
-    }, {threshold: [0, .35]}).observe(shell);
-    shell.addEventListener("pointerenter", e => {
-      if (e.pointerType === "mouse") { hovering = true; schedule(); }
-    });
-    shell.addEventListener("pointerleave", () => { hovering = false; schedule(); });
-    track.addEventListener("focusin", schedule);
-    track.addEventListener("focusout", () => requestAnimationFrame(schedule));
-    document.addEventListener("visibilitychange", schedule);
-    toggle.addEventListener("click", schedule);
-    menu.addEventListener("close", schedule);
-    reduced.addEventListener("change", () => { paused = reduced.matches; schedule(); });
-    window.addEventListener("resize", () => {
-      interrupt();
+      // Begin on the first project and only advance while it is in view.
       center(current);
-      schedule();
-    });
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting && entry.intersectionRatio >= .35;
+        schedule();
+      }, {threshold: [0, .35]}).observe(shell);
+      shell.addEventListener("pointerenter", e => {
+        if (e.pointerType === "mouse") { hovering = true; schedule(); }
+      });
+      shell.addEventListener("pointerleave", () => { hovering = false; schedule(); });
+      track.addEventListener("focusin", schedule);
+      track.addEventListener("focusout", () => requestAnimationFrame(schedule));
+      document.addEventListener("visibilitychange", schedule);
+      toggle.addEventListener("click", schedule);
+      menu.addEventListener("close", schedule);
+      reduced.addEventListener("change", () => { paused = reduced.matches; schedule(); });
+      window.addEventListener("resize", () => {
+        interrupt();
+        center(current);
+        schedule();
+      });
+    }
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+    async function start() {
+      let content;
+      try {
+        const response = await fetch("./content.json");
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        content = await response.json();
+      } catch (error) {
+        console.error("Could not load content.json. Open this site through a web server.", error);
+        return;
+      }
+      renderContent(content);
+      setupCarousel(content.projects.items, content.projects.learnMore);
+    }
+
+    start();
   </script>
 </body>
 </html>

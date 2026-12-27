@@ -1,0 +1,78 @@
+{
+  "title": "Sameel Mistri's Portfolio",
+  "description": "Sameel Mistri's portfolio — industrial and systems engineering, software, and data analysis.",
+  "name": "Sameel Mistri",
+  "brand": "Sameel Mistri's Portfolio",
+
+  "nav": [
+    { "label": "Home", "href": "#home" },
+    { "label": "Resume", "href": "./resume.pdf" }
+  ],
+
+  "socials": [
+    {
+      "name": "LinkedIn",
+      "icon": "linkedin",
+      "href": "https://www.linkedin.com/in/sameelmistri"
+    },
+    {
+      "name": "GitHub",
+      "icon": "github",
+      "href": "https://github.com/Sameelidkamystery"
+    }
+  ],
+
+  "photo": {
+    "src": "./images/sameel-mistri.jpg",
+    "alt": "Sameel Mistri"
+  },
+
+  "intro": {
+    "heading": "I’m Sameel Mistri,",
+    "accent": "an Industrial Engineer.",
+    "text": "I am currently a student at Georgia Tech, studying Industrial and Systems Engineering and exploring how data, technology, and engineering can solve real-world problems.",
+    "scrollLink": "Scroll to see my projects",
+    "buttons": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/sameelmistri",
+        "style": "primary"
+      },
+      {
+        "label": "Resume",
+        "href": "./resume.pdf",
+        "style": "secondary"
+      }
+    ]
+  },
+
+  "projects": {
+    "learnMore": "Learn more",
+    "items": [
+      {
+        "title": "AI Spreadsheet Summarizer",
+        "image": "./images/apparity.jpg",
+        "href": "./projects/apparity.html",
+        "color": "#dce6e5"
+      },
+      {
+        "title": "Owner’s Packet Visualizer",
+        "image": "./images/owners-packet.jpg",
+        "href": "./projects/owners-packet.html",
+        "color": "#e6e2d8"
+      },
+      {
+        "title": "Data Center Electricity Analysis",
+        "image": "./images/data-center.jpg",
+        "href": "./projects/data-center.html",
+        "color": "#dce2eb"
+      },
+      {
+        "title": "Circuit Runners Robotics",
+        "image": "./images/robotics.jpg",
+        "href": "./projects/robotics.html",
+        "color": "#e8e3d4"
+      }
+    ]
+  }
+}
