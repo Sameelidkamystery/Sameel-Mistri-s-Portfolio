@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="">
-  <title></title>
+  <title data-text="title"></title>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
@@ -22,6 +22,7 @@
     }
 
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
 
     html { scroll-behavior: smooth; }
 
@@ -542,14 +543,33 @@
 </head>
 
 <body id="home">
+  <!--
+    EDITING GUIDE
+    All content lives in content.json. Place these anywhere in the body:
+      <a data-link="resume"></a>                          Link with its saved label
+      <a data-link="resume" class="button secondary"></a>  Styled button
+      <a data-link="resume">View my CV</a>                 Optional custom label
+      <span data-text="name"></span>                       Reusable text
+      <span data-text="intro.accent"></span>               Nested text
+    For a new link, add one { "label": "...", "href": "..." } under links
+    and use its key in data-link. In JSON, {{name}} refers to the name field.
+    The mobile menu automatically copies the desktop links.
+  -->
+
   <!-- TOP BAR -->
   <header class="site-header">
     <nav class="nav" aria-label="Main navigation">
-      <div class="nav-pages"></div>
+      <div class="nav-pages">
+        <a data-link="home" class="active" aria-current="page"></a>
+        <a data-link="resume"></a>
+      </div>
 
-      <a href="#home" class="brand"></a>
+      <a class="brand" data-link="home" data-text="title"></a>
 
-      <div class="nav-socials"></div>
+      <div class="nav-socials">
+        <a data-link="linkedin" class="icon-link"></a>
+        <a data-link="github" class="icon-link"></a>
+      </div>
 
       <button class="menu-toggle" type="button" aria-label="Open menu"
               aria-controls="mobile-menu" aria-expanded="false" aria-haspopup="dialog">
@@ -565,22 +585,30 @@
     <nav aria-label="Mobile navigation"></nav>
   </dialog>
 
+  <p id="load-error" role="alert" hidden></p>
   <main class="homepage-grid">
 
     <!-- BOX 1: PERSONAL PHOTO -->
     <section class="portrait-box" aria-label="Photo">
-      <img id="portrait" alt="">
+      <img id="portrait" data-image="photo" data-alt="name" alt="">
     </section>
 
     <!-- BOX 2: INTRODUCTION -->
     <section class="intro-box" aria-labelledby="intro-heading">
-      <h1 id="intro-heading"></h1>
-      <p id="intro-text"></p>
-      <a href="#projects" class="scroll-link">
-        <span id="scroll-text"></span> <span class="scroll-wheel" aria-hidden="true"></span>
+      <h1 id="intro-heading">
+        <span data-text="intro.heading"></span>
+        <span class="accent" data-text="intro.accent"></span>
+      </h1>
+      <p id="intro-text" data-text="intro.text"></p>
+      <a data-link="projects" class="scroll-link">
+        <span data-text="links.projects.label"></span>
+        <span class="scroll-wheel" aria-hidden="true"></span>
       </a>
 
-      <div class="intro-links"></div>
+      <div class="intro-links">
+        <a data-link="linkedin" class="button primary"></a>
+        <a data-link="resume" class="button secondary"></a>
+      </div>
     </section>
 
     <!-- BOX 3: INFINITE HORIZONTAL PROJECT CAROUSEL -->
@@ -596,7 +624,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">© <span id="year"></span> <span id="footer-name"></span></footer>
+  <footer class="site-footer">© <span id="year"></span> <span data-text="name"></span></footer>
 
   <script>
     // Milliseconds between projects. Set to 0 for manual navigation.
@@ -620,87 +648,88 @@
       image.src = src;
     }
 
-    // External links open in a new tab.
+    // Open external sites and PDF documents in a separate tab.
     function external(link) {
-      if (/^https?:/i.test(link.getAttribute("href") || "")) {
+      if (/^https?:/i.test(link.getAttribute("href") || "") || /\.pdf$/i.test(link.pathname)) {
         link.target = "_blank";
         link.rel = "noopener noreferrer";
       }
       return link;
     }
 
-    function renderContent(content) {
-      document.title = content.title;
-      const description = document.querySelector('meta[name="description"]');
-      if (description) description.setAttribute("content", content.description);
-
-      // Top bar links
-      const pages = document.querySelector(".nav .nav-pages");
-      content.nav.forEach((item, index) => {
-        const link = document.createElement("a");
-        link.href = item.href;
-        external(link);
-        link.textContent = item.label;
-        if (index === 0) {
-          link.classList.add("active");
-          link.setAttribute("aria-current", "page");
+    // Follow paths such as "intro.heading" or "projects.items.0.title".
+    function lookup(data, path) {
+      return path.split(".").reduce((value, key) => {
+        if (value == null || !Object.hasOwn(value, key)) {
+          throw new Error("Missing content field: " + path);
         }
-        pages.append(link);
-      });
+        return value[key];
+      }, data);
+    }
 
-      document.querySelector(".brand").textContent = content.brand;
+    // Expand {{field}} references without evaluating code or inserting HTML.
+    function resolveContent(data) {
+      function expand(value, parents = []) {
+        if (Array.isArray(value)) return value.map(item => expand(item, parents));
+        if (value && typeof value === "object") {
+          return Object.fromEntries(Object.entries(value).map(
+            ([key, item]) => [key, expand(item, parents)]
+          ));
+        }
+        if (typeof value !== "string") return value;
+        return value.replace(/{{\s*([\w.-]+)\s*}}/g, (_, path) => {
+          if (parents.includes(path)) throw new Error("Circular content reference: " + path);
+          const field = lookup(data, path);
+          if (typeof field !== "string" && typeof field !== "number") {
+            throw new Error("Expected text or a number at " + path);
+          }
+          return expand(field, [...parents, path]);
+        });
+      }
+      return expand(data);
+    }
 
-      const socials = document.querySelector(".nav .nav-socials");
-      content.socials.forEach(social => {
-        const link = document.createElement("a");
-        link.className = "icon-link";
-        link.href = social.href;
-        external(link);
-        link.setAttribute("aria-label", social.name);
-        link.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (icons[social.icon] || "") + "</svg>";
-        socials.append(link);
-      });
+    function renderLink(anchor, data) {
+      const key = anchor.dataset.link;
+      const { label, href } = lookup(data, "links." + key);
+      if (!label || !href) throw new Error("Missing label or href for " + key);
+      anchor.href = href;
+      external(anchor);
 
-      // The mobile menu reuses the top bar links.
-      menu.querySelector("nav").append(
-        pages.cloneNode(true),
-        socials.cloneNode(true)
-      );
-
-      // Photo
-      const portrait = document.getElementById("portrait");
-      portrait.alt = content.photo.alt;
-      document.querySelector(".portrait-box").setAttribute("aria-label", "Photo of " + content.name);
-      loadImage(portrait, content.photo.src);
-
-      // Introduction
-      const heading = document.getElementById("intro-heading");
-      heading.append(content.intro.heading + " ");
-      const accent = document.createElement("span");
-      accent.className = "accent";
-      accent.textContent = content.intro.accent;
-      heading.append(accent);
-
-      document.getElementById("intro-text").textContent = content.intro.text;
-      document.getElementById("scroll-text").textContent = content.intro.scrollLink;
-
-      const introLinks = document.querySelector(".intro-links");
-      content.intro.buttons.forEach(button => {
-        const link = document.createElement("a");
-        link.className = "button " + (button.style || "secondary");
-        link.href = button.href;
-        external(link);
-        link.append(button.label, " ");
+      // Keep custom text and nested markup if supplied.
+      if (anchor.childElementCount || anchor.textContent.trim()) return;
+      if (anchor.classList.contains("icon-link") && Object.hasOwn(icons, key)) {
+        anchor.setAttribute("aria-label", label);
+        anchor.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + icons[key] + "</svg>";
+        return;
+      }
+      anchor.textContent = label;
+      if (anchor.classList.contains("button")) {
         const arrow = document.createElement("span");
         arrow.setAttribute("aria-hidden", "true");
         arrow.textContent = "↗";
-        link.append(arrow);
-        introLinks.append(link);
-      });
+        anchor.append(" ", arrow);
+      }
+    }
 
-      // Footer
+    function renderContent(data) {
+      document.querySelector('meta[name="description"]').content = data.description;
+      document.querySelectorAll("[data-text]").forEach(node => {
+        node.textContent = lookup(data, node.dataset.text);
+      });
+      document.querySelectorAll("a[data-link]").forEach(anchor => renderLink(anchor, data));
+      document.querySelectorAll("img[data-image]").forEach(image => {
+        if (image.dataset.alt) image.alt = lookup(data, image.dataset.alt);
+        loadImage(image, lookup(data, image.dataset.image));
+      });
+      document.querySelector(".portrait-box").setAttribute("aria-label", "Photo of " + data.name);
       document.getElementById("year").textContent = new Date().getFullYear();
-      document.getElementById("footer-name").textContent = content.name;
+
+      // Clone only after all links and labels are resolved.
+      menu.querySelector("nav").replaceChildren(
+        document.querySelector(".nav .nav-pages").cloneNode(true),
+        document.querySelector(".nav .nav-socials").cloneNode(true)
+      );
     }
 
     toggle.addEventListener("click", () => {
@@ -726,6 +755,11 @@
       const track = document.getElementById("project-track");
 
       const projectCount = projects.length;
+      if (!projectCount) {
+        document.getElementById("projects").hidden = true;
+        document.querySelector(".scroll-link").hidden = true;
+        return;
+      }
       const copies = projectCount > 1 ? 3 : 1;
 
       function createProjectCard(project, isClone, projectIndex) {
@@ -941,20 +975,21 @@
     }
 
     async function start() {
-      let content;
-      try {
-        const response = await fetch("./content.json", {cache: "no-store"});
-        if (!response.ok) throw new Error("HTTP " + response.status);
-        content = await response.json();
-      } catch (error) {
-        console.error("Could not load content.json. Open this site through a web server.", error);
-        return;
-      }
+      const response = await fetch("./content.json", { cache: "no-store" });
+      if (!response.ok) throw new Error("content.json returned HTTP " + response.status);
+      const content = resolveContent(await response.json());
       renderContent(content);
       setupCarousel(content.projects.items, content.projects.learnMore);
     }
 
-    start();
+    start().catch(error => {
+      console.error("Portfolio could not load:", error);
+      const warning = document.getElementById("load-error");
+      warning.textContent = location.protocol === "file:"
+        ? "Open this folder with a local web server or GitHub Pages to load content.json."
+        : "Could not load the portfolio. Check content.json and refresh the page.";
+      warning.hidden = false;
+    });
   </script>
 </body>
 </html>
