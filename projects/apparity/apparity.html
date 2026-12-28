@@ -12,69 +12,371 @@
   <link rel="stylesheet" href="site.css">
 </head>
 
-<body id="apparity">
+<body id="apparity" class="deck-page">
   <!--
-    PROJECT PAGE TEMPLATE
+    PROJECT PAGE TEMPLATE: presentation deck layout
     All text for this page lives in content.json under projectsDetail.apparity.
     Shared CSS is in site.css. Shared script, nav, and footer are in site.js.
 
       Change text:              edit projectsDetail.apparity in content.json.
-      Add a tool or highlight:  add a string to tools or highlights.items.
-      Add a section:            add { "heading": "...", "text": "...", "items": [...] }
-                                to sections.
+      Add a tool or method:     add an item to tools.items or methods.items.
+      Add a table row:          add one string per column to the table rows.
+      Add a section:            add { "heading": "...", "items": [...] }
+                                to conclusions.groups.
       Add a picture or document: put the file in projects/apparity/ and use
                                 ./projects/apparity/<file> in content.json.
-      Add a link:               add { "label": "...", "href": "..." } under links
-                                and a data-link in this page.
+      Add the demo video:       set video.embed to a YouTube link or embed URL.
+                                The page shows video.placeholder until then.
 
+    Each <section class="deck-slide"> is one slide with a blue title bar.
     To make a new project page, copy this folder to projects/<slug>/, rename this
     file to <slug>.html, and follow "Add a project page" in README.md.
   -->
-  <main class="detail-main">
-    <a data-link="backToProjects" class="back-link"></a>
-
-    <header class="detail-hero">
-      <div class="detail-hero-copy">
-        <p class="detail-eyebrow" data-text="projectsDetail.apparity.eyebrow"></p>
-        <h1 data-text="projectsDetail.apparity.title"></h1>
-        <p class="detail-summary" data-text="projectsDetail.apparity.summary"></p>
-
-        <dl class="detail-facts">
-          <div>
-            <dt data-text="projectsDetail.labels.role"></dt>
-            <dd data-text="projectsDetail.apparity.role"></dd>
-          </div>
-          <div>
-            <dt data-text="projectsDetail.labels.timeline"></dt>
-            <dd data-text="projectsDetail.apparity.timeline"></dd>
-          </div>
-          <div>
-            <dt data-text="projectsDetail.labels.tools"></dt>
-            <dd>
-              <ul class="tag-list" data-list="projectsDetail.apparity.tools"></ul>
-            </dd>
-          </div>
-        </dl>
-      </div>
-
-      <figure class="detail-figure">
-        <img data-image="projectsDetail.apparity.image" data-alt="projectsDetail.apparity.title" alt="">
-      </figure>
-    </header>
-
-    <div class="detail-content">
-      <section class="detail-section" aria-labelledby="overview-heading">
-        <h2 id="overview-heading" data-text="projectsDetail.apparity.overview.heading"></h2>
-        <p data-text="projectsDetail.apparity.overview.text"></p>
-      </section>
-
-      <section class="detail-section" aria-labelledby="highlights-heading">
-        <h2 id="highlights-heading" data-text="projectsDetail.apparity.highlights.heading"></h2>
-        <ul class="detail-list" data-list="projectsDetail.apparity.highlights.items"></ul>
-      </section>
-
-      <div class="detail-sections" data-sections="projectsDetail.apparity.sections"></div>
+  <main class="deck-main">
+    <div class="deck-top">
+      <a data-link="backToProjects" class="back-link"></a>
+      <span class="deck-project" data-text="projects.items.0.title"></span>
     </div>
+
+    <!-- SLIDE 1: TITLE -->
+    <section class="deck-slide deck-slide--dark" aria-labelledby="title-heading">
+      <header class="deck-bar">
+        <h1 id="title-heading" data-text="projectsDetail.apparity.hero.title"></h1>
+      </header>
+      <div class="deck-body deck-hero-body">
+        <figure class="deck-hero-figure">
+          <img data-image="projectsDetail.apparity.hero.image" data-alt="projectsDetail.apparity.hero.imageAlt" alt="">
+        </figure>
+        <div class="deck-card deck-card--stripe deck-credit">
+          <img class="deck-logo" data-image="projectsDetail.apparity.hero.logo" data-alt="projectsDetail.apparity.hero.logoAlt" alt="">
+          <p class="deck-tagline" data-text="projectsDetail.apparity.hero.tagline"></p>
+          <p class="deck-credit-name" data-text="projectsDetail.apparity.hero.by"></p>
+          <p data-text="projectsDetail.apparity.hero.role"></p>
+          <p data-text="projectsDetail.apparity.hero.mentor"></p>
+          <p data-text="projectsDetail.apparity.hero.date"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: WHAT IS APPARITY? -->
+    <section class="deck-slide" aria-labelledby="about-heading">
+      <header class="deck-bar">
+        <h2 id="about-heading" data-text="projectsDetail.apparity.about.heading"></h2>
+      </header>
+      <div class="deck-body deck-about-body">
+        <figure class="deck-photo">
+          <img data-image="projectsDetail.apparity.about.image" data-alt="projectsDetail.apparity.about.imageAlt" alt="" loading="lazy">
+          <figcaption data-text="projectsDetail.apparity.about.imageCaption"></figcaption>
+        </figure>
+        <article class="deck-card deck-card--stripe deck-about-card">
+          <h3 data-text="projectsDetail.apparity.about.subheading"></h3>
+          <ul class="deck-link-list" data-list="projectsDetail.apparity.about.items"></ul>
+          <p data-text="projectsDetail.apparity.about.text"></p>
+          <p class="deck-note" data-text="projectsDetail.apparity.about.note"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: PROGRAMMING INTERN -->
+    <section class="deck-slide" aria-labelledby="internship-heading">
+      <header class="deck-bar">
+        <h2 id="internship-heading" data-text="projectsDetail.apparity.internship.heading"></h2>
+      </header>
+      <div class="deck-body deck-split">
+        <article class="deck-card">
+          <p class="deck-kicker" data-text="projectsDetail.apparity.internship.role"></p>
+          <ul class="deck-link-list" data-list="projectsDetail.apparity.internship.items"></ul>
+          <p data-text="projectsDetail.apparity.internship.text"></p>
+        </article>
+        <figure class="deck-shot">
+          <img data-image="projectsDetail.apparity.internship.image" data-alt="projectsDetail.apparity.internship.imageAlt" alt="" loading="lazy">
+          <figcaption data-text="projectsDetail.apparity.internship.imageCaption"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: INTEGRATING AI CAPABILITIES TO APPARITY -->
+    <section class="deck-slide" aria-labelledby="problem-heading">
+      <header class="deck-bar">
+        <h2 id="problem-heading" data-text="projectsDetail.apparity.problem.heading"></h2>
+      </header>
+      <div class="deck-body">
+        <p class="deck-lead" data-text="projectsDetail.apparity.problem.lead"></p>
+        <div class="deck-problem-grid">
+          <div class="deck-shots">
+            <figure class="deck-shot">
+              <img data-image="projectsDetail.apparity.problem.currentImage" data-alt="projectsDetail.apparity.problem.currentAlt" alt="" loading="lazy">
+              <figcaption data-text="projectsDetail.apparity.problem.currentCaption"></figcaption>
+            </figure>
+            <figure class="deck-shot">
+              <img data-image="projectsDetail.apparity.problem.mockupImage" data-alt="projectsDetail.apparity.problem.mockupAlt" alt="" loading="lazy">
+              <figcaption data-text="projectsDetail.apparity.problem.mockupCaption"></figcaption>
+            </figure>
+          </div>
+          <article class="deck-card deck-card--stripe deck-can">
+            <h3 data-text="projectsDetail.apparity.problem.canHeading"></h3>
+            <ul class="deck-link-list" data-list="projectsDetail.apparity.problem.can"></ul>
+            <h3 data-text="projectsDetail.apparity.problem.cannotHeading"></h3>
+            <ul class="deck-link-list" data-list="projectsDetail.apparity.problem.cannot"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: RESEARCH AND REQUIREMENTS -->
+    <section class="deck-slide" aria-labelledby="research-heading">
+      <header class="deck-bar">
+        <h2 id="research-heading" data-text="projectsDetail.apparity.research.heading"></h2>
+      </header>
+      <div class="deck-body deck-research-grid">
+        <article class="deck-card">
+          <h3 data-text="projectsDetail.apparity.research.questionsHeading"></h3>
+          <h4 data-text="projectsDetail.apparity.research.questions.0.question"></h4>
+          <p data-text="projectsDetail.apparity.research.questions.0.answer"></p>
+          <h4 data-text="projectsDetail.apparity.research.questions.1.question"></h4>
+          <p data-text="projectsDetail.apparity.research.questions.1.answer"></p>
+        </article>
+        <article class="deck-card">
+          <h3 data-text="projectsDetail.apparity.research.backend.heading"></h3>
+          <h4 data-text="projectsDetail.labels.task"></h4>
+          <p data-text="projectsDetail.apparity.research.backend.task"></p>
+          <h4 data-text="projectsDetail.labels.plan"></h4>
+          <p data-text="projectsDetail.apparity.research.backend.plan"></p>
+          <h4 data-text="projectsDetail.labels.requirement"></h4>
+          <p data-text="projectsDetail.apparity.research.backend.requirement"></p>
+        </article>
+        <article class="deck-card">
+          <h3 data-text="projectsDetail.apparity.research.frontend.heading"></h3>
+          <h4 data-text="projectsDetail.labels.task"></h4>
+          <p data-text="projectsDetail.apparity.research.frontend.task"></p>
+          <h4 data-text="projectsDetail.labels.plan"></h4>
+          <p data-text="projectsDetail.apparity.research.frontend.plan"></p>
+          <h4 data-text="projectsDetail.labels.requirement"></h4>
+          <p data-text="projectsDetail.apparity.research.frontend.requirement"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: HOW BEST TO UTILIZE AI? -->
+    <section class="deck-slide deck-slide--dark" aria-labelledby="methods-heading">
+      <header class="deck-bar">
+        <h2 id="methods-heading" data-text="projectsDetail.apparity.methods.heading"></h2>
+      </header>
+      <div class="deck-body deck-methods-body">
+        <div class="deck-methods-panel">
+          <div class="deck-cards deck-methods" data-cards="projectsDetail.apparity.methods.items"></div>
+          <figure class="deck-best deck-card">
+            <figcaption data-text="projectsDetail.apparity.methods.best.heading"></figcaption>
+            <div class="deck-best-flow">
+              <img data-image="projectsDetail.apparity.methods.best.image" data-alt="projectsDetail.apparity.methods.best.imageAlt" alt="">
+              <span class="deck-arrow" aria-hidden="true"></span>
+              <img data-image="projectsDetail.apparity.methods.best.outputImage" data-alt="projectsDetail.apparity.methods.best.outputAlt" alt="">
+            </div>
+          </figure>
+        </div>
+        <article class="deck-card deck-card--stripe deck-gaps">
+          <h3 data-text="projectsDetail.apparity.methods.gaps.heading"></h3>
+          <ul class="deck-dot-list" data-list="projectsDetail.apparity.methods.gaps.items"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: TOOLS FOR THIS PROJECT -->
+    <section class="deck-slide deck-slide--dark" aria-labelledby="tools-heading">
+      <header class="deck-bar">
+        <h2 id="tools-heading" data-text="projectsDetail.apparity.tools.heading"></h2>
+      </header>
+      <div class="deck-body">
+        <div class="deck-cards deck-tools" data-cards="projectsDetail.apparity.tools.items"></div>
+        <p class="deck-note deck-note--light" data-text="projectsDetail.apparity.tools.note"></p>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: DESIGN SUBPROBLEMS -->
+    <section class="deck-slide" aria-labelledby="subproblems-heading">
+      <header class="deck-bar">
+        <h2 id="subproblems-heading" data-text="projectsDetail.apparity.subproblems.heading"></h2>
+      </header>
+      <div class="deck-body">
+        <div class="deck-cards deck-tasks" data-cards="projectsDetail.apparity.subproblems.tasks"></div>
+        <div class="deck-table-wrap">
+          <table class="deck-table deck-table--checks" data-table="projectsDetail.apparity.subproblems.table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: METHODOLOGY -->
+    <section class="deck-slide" aria-labelledby="methodology-heading">
+      <header class="deck-bar deck-bar--left">
+        <h2 id="methodology-heading" data-text="projectsDetail.apparity.methodology.heading"></h2>
+      </header>
+      <div class="deck-body deck-methodology-body">
+        <div class="deck-flow-panel">
+          <ol class="deck-flow" data-list="projectsDetail.apparity.methodology.flow"></ol>
+        </div>
+        <div class="deck-methodology-cards">
+          <article class="deck-card">
+            <h3 data-text="projectsDetail.apparity.methodology.logging.heading"></h3>
+            <ul class="deck-dot-list" data-list="projectsDetail.apparity.methodology.logging.items"></ul>
+          </article>
+          <article class="deck-card">
+            <h3 data-text="projectsDetail.apparity.methodology.validity.heading"></h3>
+            <ul class="deck-arrow-list" data-list="projectsDetail.apparity.methodology.validity.items"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: RESULTS - PROMPT OPTIMIZATION -->
+    <section class="deck-slide deck-slide--dark" aria-labelledby="prompts-heading">
+      <header class="deck-bar">
+        <h2 id="prompts-heading" data-text="projectsDetail.apparity.prompts.heading"></h2>
+      </header>
+      <div class="deck-body deck-prompts-body">
+        <article class="deck-card deck-optimizing">
+          <h3 data-text="projectsDetail.apparity.prompts.optimizing.heading"></h3>
+          <ul class="deck-dot-list" data-list="projectsDetail.apparity.prompts.optimizing.items"></ul>
+        </article>
+        <div class="deck-table-wrap">
+          <table class="deck-table deck-table--prompts" data-table="projectsDetail.apparity.prompts.table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: ITERATION TABLE - BACKEND -->
+    <section class="deck-slide" aria-labelledby="backend-iterations-heading">
+      <header class="deck-bar">
+        <h2 id="backend-iterations-heading" data-text="projectsDetail.apparity.backendIterations.heading"></h2>
+      </header>
+      <div class="deck-body">
+        <div class="deck-table-wrap">
+          <table class="deck-table deck-table--iterations" data-table="projectsDetail.apparity.backendIterations.table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: ITERATION TABLE - FRONTEND -->
+    <section class="deck-slide" aria-labelledby="frontend-iterations-heading">
+      <header class="deck-bar">
+        <h2 id="frontend-iterations-heading" data-text="projectsDetail.apparity.frontendIterations.heading"></h2>
+      </header>
+      <div class="deck-body">
+        <div class="deck-table-wrap">
+          <table class="deck-table deck-table--iterations" data-table="projectsDetail.apparity.frontendIterations.table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: RESULTS - FIRST FRONTEND ITERATION -->
+    <section class="deck-slide" aria-labelledby="first-iteration-heading">
+      <header class="deck-bar">
+        <h2 id="first-iteration-heading" data-text="projectsDetail.apparity.firstIteration.heading"></h2>
+      </header>
+      <div class="deck-body">
+        <figure class="deck-shot">
+          <img data-image="projectsDetail.apparity.firstIteration.image" data-alt="projectsDetail.apparity.firstIteration.imageAlt" alt="" loading="lazy">
+          <figcaption data-text="projectsDetail.apparity.firstIteration.caption"></figcaption>
+        </figure>
+        <div class="deck-verdict-grid">
+          <article class="deck-verdict deck-verdict--good">
+            <h3 data-text="projectsDetail.labels.whatWorked"></h3>
+            <ul class="deck-chip-list" data-list="projectsDetail.apparity.firstIteration.works"></ul>
+          </article>
+          <article class="deck-verdict deck-verdict--bad">
+            <h3 data-text="projectsDetail.labels.whatNeededWork"></h3>
+            <ul class="deck-chip-list" data-list="projectsDetail.apparity.firstIteration.issues"></ul>
+          </article>
+        </div>
+        <p class="deck-lead" data-text="projectsDetail.apparity.firstIteration.text"></p>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: PROJECT DEMO VIDEO -->
+    <section class="deck-slide" aria-labelledby="video-heading">
+      <header class="deck-bar">
+        <h2 id="video-heading" data-text="projectsDetail.apparity.video.heading"></h2>
+      </header>
+      <div class="deck-body">
+        <div class="deck-video" data-video="projectsDetail.apparity.video"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: RESULTS - FINAL FRONTEND -->
+    <section class="deck-slide" aria-labelledby="final-iteration-heading">
+      <header class="deck-bar">
+        <h2 id="final-iteration-heading" data-text="projectsDetail.apparity.finalIteration.heading"></h2>
+      </header>
+      <div class="deck-body">
+        <figure class="deck-shot">
+          <img data-image="projectsDetail.apparity.finalIteration.image" data-alt="projectsDetail.apparity.finalIteration.imageAlt" alt="" loading="lazy">
+          <figcaption data-text="projectsDetail.apparity.finalIteration.caption"></figcaption>
+        </figure>
+        <ul class="deck-check-list" data-list="projectsDetail.apparity.finalIteration.items"></ul>
+        <p class="deck-lead" data-text="projectsDetail.apparity.finalIteration.text"></p>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: RESULTS - ERROR HANDLING -->
+    <section class="deck-slide" aria-labelledby="errors-heading">
+      <header class="deck-bar">
+        <h2 id="errors-heading" data-text="projectsDetail.apparity.errors.heading"></h2>
+      </header>
+      <div class="deck-body">
+        <figure class="deck-shot">
+          <img data-image="projectsDetail.apparity.errors.image" data-alt="projectsDetail.apparity.errors.imageAlt" alt="" loading="lazy">
+          <figcaption data-text="projectsDetail.apparity.errors.caption"></figcaption>
+        </figure>
+        <ul class="deck-check-list" data-list="projectsDetail.apparity.errors.items"></ul>
+        <p class="deck-lead" data-text="projectsDetail.apparity.errors.text"></p>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: CONCLUSIONS -->
+    <section class="deck-slide" aria-labelledby="conclusions-heading">
+      <header class="deck-bar">
+        <h2 id="conclusions-heading" data-text="projectsDetail.apparity.conclusions.heading"></h2>
+      </header>
+      <div class="deck-body deck-conclusions-body">
+        <div class="deck-table-wrap">
+          <table class="deck-table deck-table--checks" data-table="projectsDetail.apparity.conclusions.table"></table>
+        </div>
+        <div class="deck-conclusions-side">
+          <article class="deck-card deck-card--stripe deck-groups">
+            <div class="deck-sections" data-sections="projectsDetail.apparity.conclusions.groups"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 18: LEGACY -->
+    <section class="deck-slide deck-slide--dark" aria-labelledby="legacy-heading">
+      <header class="deck-bar">
+        <h2 id="legacy-heading" data-text="projectsDetail.apparity.legacy.heading"></h2>
+      </header>
+      <div class="deck-body">
+        <div class="deck-cards deck-legacy" data-cards="projectsDetail.apparity.legacy.items"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 19: ACKNOWLEDGMENTS -->
+    <section class="deck-slide deck-slide--dark" aria-labelledby="acknowledgments-heading">
+      <header class="deck-bar">
+        <h2 id="acknowledgments-heading" data-text="projectsDetail.apparity.acknowledgments.heading"></h2>
+      </header>
+      <div class="deck-body">
+        <div class="deck-cards deck-names" data-cards="projectsDetail.apparity.acknowledgments.items"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 20: SOURCES -->
+    <section class="deck-slide" aria-labelledby="sources-heading">
+      <header class="deck-bar">
+        <h2 id="sources-heading" data-text="projectsDetail.apparity.sources.heading"></h2>
+      </header>
+      <div class="deck-body">
+        <ul class="deck-references" data-list="projectsDetail.apparity.sources.items"></ul>
+      </div>
+    </section>
   </main>
 
   <script src="site.js"></script>

@@ -69,47 +69,406 @@
   },
   "projectsDetail": {
     "labels": {
-      "role": "Role",
-      "timeline": "Timeline",
-      "tools": "Tools"
+      "task": "Task",
+      "plan": "Plan",
+      "requirement": "Requirement",
+      "whatWorked": "What worked",
+      "whatNeededWork": "What needed work"
     },
     "apparity": {
       "pageTitle": "{{projects.items.0.title}} — {{name}}",
-      "description": "{{projects.items.0.title}}: an AI web application that extracts financial data from Excel workbooks to find document purpose and risk.",
-      "eyebrow": "Apparity Inc. · AI Web-Application Intern",
-      "title": "{{projects.items.0.title}}",
-      "summary": "An AI web application that reads sensitive Excel workbooks, explains what each document is for, and points out its risk.",
-      "image": "{{projects.items.0.image}}",
-      "role": "AI Web-Application Intern, Apparity Inc.",
-      "timeline": "August 2025 – December 2025",
-      "tools": ["Gemini API", "Angular", "Python", "FastAPI"],
-      "overview": {
-        "heading": "Overview",
-        "text": "At Apparity, I designed a web application that extracts financial information from sensitive Excel documents to identify each document’s purpose and associated risk. The goal was to help reviewers understand complex workbooks faster and with more confidence."
+      "description": "Integrating AI capabilities into Apparity: a web application that uses Google Gemini to summarize the purpose of an Excel workbook, with a confidence score, category, and evidence.",
+      "hero": {
+        "title": "Integrating AI Capabilities to Provide Apparity Users Enhanced Insights",
+        "tagline": "Without risk to accuracy.",
+        "image": "./projects/apparity/hero-mockup.jpg",
+        "imageAlt": "Mockup of the proposed AI summary in the Apparity software, beside sample Python code.",
+        "logo": "./projects/apparity/apparity-logo.png",
+        "logoAlt": "Apparity logo",
+        "by": "By: Sameel Mistri",
+        "role": "AI Web-Application Development Intern, Apparity Inc.",
+        "mentor": "Mentor: Subash Kalbarga, CTO",
+        "date": "Fall 2025 · 14 weeks"
       },
-      "highlights": {
-        "heading": "Highlights",
+      "about": {
+        "heading": "What is Apparity?",
+        "image": "./projects/apparity/office-photo.jpg",
+        "imageAlt": "{{projectsDetail.apparity.about.imageCaption}}",
+        "imageCaption": "Sameel Mistri and his mentor, Subash Kalbarga, in the office.",
+        "subheading": "Apparity Inc",
         "items": [
-          "Designed a web application that extracts financial information from sensitive Excel documents.",
-          "Identifies the purpose of each document and its associated risk.",
-          "Pairs spreadsheet data with a large language model to produce a short, clear summary."
-        ]
+          "Spreadsheet risk management software",
+          "Bank spreadsheets",
+          "Server-side and client-side software",
+          "File change tracking",
+          "Government file compliance"
+        ],
+        "text": "Apparity Inc. manages high-risk Excel files. Banks use these files to store sensitive financial and user data. Rules such as the Sarbanes-Oxley Act (SOX) in the United States require control of these files. Apparity builds server-side and client-side software that helps companies track, control, and identify key spreadsheets for governance, risk, and compliance. The system helps financial institutions reduce the risk of errors, data loss, and misuse.",
+        "note": "For this internship, I worked with the server-side software."
       },
-      "sections": [
-        {
-          "heading": "Approach",
-          "text": "I designed the Excel-to-LLM workflow at the core of the app in three steps.",
+      "internship": {
+        "heading": "Programming Intern",
+        "role": "{{projectsDetail.apparity.hero.role}} · {{projectsDetail.apparity.hero.date}}",
+        "items": [
+          "Developed a purpose summarization web application.",
+          "Designed the method for uploading formulas and values.",
+          "Attended meetings with employees from across the company.",
+          "Presented the project to the Apparity panel."
+        ],
+        "text": "I used Visual Studio Code to build the project. I met employees from different departments and learned how the company works. I presented my progress to Apparity executives. The presentation showed my technical work, communication skills, and knowledge of the company’s software process.",
+        "image": "./projects/apparity/demo-screenshot.jpg",
+        "imageAlt": "Screenshot of the virtual project demonstration to Apparity executives.",
+        "imageCaption": "Screenshot of the virtual project demonstration to Apparity executives."
+      },
+      "problem": {
+        "heading": "Integrating AI Capabilities to Apparity",
+        "lead": "Apparity’s detail view lists SSNs, account IDs, file size, and the number of functions and macros in a workbook. It cannot say what the workbook is for. This design-based research project adds an AI summary to explain the purpose of a file inside the Apparity software, with no loss of accuracy.",
+        "canHeading": "Apparity can determine:",
+        "can": [
+          "SSNs",
+          "Account IDs",
+          "Size",
+          "# of functions and macros"
+        ],
+        "cannotHeading": "Apparity cannot determine:",
+        "cannot": [
+          "Purpose"
+        ],
+        "currentImage": "./projects/apparity/current-summary.png",
+        "currentAlt": "Screenshot of the current Apparity detail summary.",
+        "currentCaption": "Screenshot of the current Apparity detail summary",
+        "mockupImage": "./projects/apparity/ai-mockup.jpg",
+        "mockupAlt": "AI-generated mockup of the proposed purpose summary in Apparity.",
+        "mockupCaption": "AI-generated mockup of the proposed solution"
+      },
+      "research": {
+        "heading": "Research & Requirements",
+        "questionsHeading": "Research Questions",
+        "questions": [
+          {
+            "question": "What are the ways in which AI prompts have been configured and manipulated?",
+            "answer": "Example outputs in prompts are one of the most effective ways to ensure reliable results. Few-shot prompting is especially consistent (Boonstra, 2025). A JSON schema and enums can also constrain responses to keep a consistent structure (Google, 2025)."
+          },
+          {
+            "question": "What are the best methods to ensure AI generated summaries are accurate and useful?",
+            "answer": "Consistent file formatting prevents bias and ensures accurate data processing by AI models. Studies show that models often favor plain text over structured formats like tables or infoboxes (Liu et al., 2025). Research gaps remain around spreadsheet formatting biases (Liu et al., 2025) and inconsistent testing of AI summarization accuracy (BBC, 2025; Hake et al., 2024)."
+          }
+        ],
+        "backend": {
+          "heading": "Python Backend",
+          "task": "Create a Python backend that takes an Excel file and passes it through Google Gemini to generate a summary as a JSON file.",
+          "plan": "I will build a Python backend with FastAPI that connects to the frontend. To check the accuracy and usability of the results, I will create a function that logs the Gemini responses to a text file with a timestamp, the input prompt, and personal notes. I will evaluate the backend on its ability to create and send an accurate and useful summary of a spreadsheet. If an iteration does not meet these requirements, I will make a new iteration.",
+          "requirement": "The backend must use AI to summarize an Excel file, give a score for how confident the AI is about the summary, categorize the file, and provide evidence for the summary."
+        },
+        "frontend": {
+          "heading": "Angular Frontend",
+          "task": "Create an Angular frontend that will display the summary and results of an uploaded Excel file.",
+          "plan": "I will build an Angular frontend that connects to the Python backend. I will evaluate the frontend on its ability to let a user upload a file, display Gemini results or errors, and look visually appealing in the Apparity software theme. If an iteration does not meet these requirements, I will make a new iteration.",
+          "requirement": "The frontend must let a user upload an Excel file and show the AI response in an easy and intuitive way. It must also show a warning if a file has the wrong format or is too large."
+        }
+      },
+      "methods": {
+        "heading": "How Best to Utilize AI?",
+        "items": [
+          {
+            "title": "JSON Schema",
+            "note": "Google, 2025a",
+            "image": "./projects/apparity/method-json.png"
+          },
+          {
+            "title": "Few-Shot Prompting",
+            "note": "Boonstra, 2025",
+            "image": "./projects/apparity/method-fewshot.png"
+          },
+          {
+            "title": "Pre-format Data",
+            "note": "Liu et al., 2025",
+            "image": "./projects/apparity/method-format.png"
+          }
+        ],
+        "best": {
+          "heading": "Best Output",
+          "image": "./projects/apparity/best-gemini.png",
+          "imageAlt": "Gemini logo",
+          "outputImage": "./projects/apparity/best-json.png",
+          "outputAlt": "JSON document icon"
+        },
+        "gaps": {
+          "heading": "Research Gaps:",
           "items": [
-            "Read financial data from a sensitive Excel workbook.",
-            "Prepare the data for the Gemini API.",
-            "Return a clear summary to the Angular interface."
+            "No best format for inputting spreadsheets to LLMs",
+            "No research in Excel format biases in LLMs",
+            "Conflicting research on LLM summarization accuracy"
+          ]
+        }
+      },
+      "tools": {
+        "heading": "Tools for this Project",
+        "items": [
+          {
+            "title": "Python",
+            "text": "Has the most AI libraries and AI support.",
+            "image": "./projects/apparity/tool-python.png"
+          },
+          {
+            "title": "FastAPI",
+            "text": "Links both ends. Used by Apparity.",
+            "image": "./projects/apparity/tool-fastapi.png"
+          },
+          {
+            "title": "VS Code",
+            "text": "Works with the required programming languages.",
+            "image": "./projects/apparity/tool-vscode.png"
+          },
+          {
+            "title": "Gemini",
+            "text": "Documentation, large context, free.",
+            "image": "./projects/apparity/tool-gemini.png"
+          },
+          {
+            "title": "Angular",
+            "text": "Used by Apparity. Frontend.",
+            "image": "./projects/apparity/tool-angular.png"
+          }
+        ],
+        "note": "Limitation: Gemini accepts only CSV, XLSX, and XLS files."
+      },
+      "subproblems": {
+        "heading": "Design Subproblems",
+        "tasks": [
+          {
+            "title": "Python Backend",
+            "text": "{{projectsDetail.apparity.research.backend.task}}"
+          },
+          {
+            "title": "Angular Frontend",
+            "text": "{{projectsDetail.apparity.research.frontend.task}}"
+          }
+        ],
+        "table": {
+          "columns": ["Backend", "Frontend"],
+          "rows": [
+            ["Summary of purpose ✓", "Upload a user-inputted Excel file to the backend ✓"],
+            ["Confidence score, evidence, and categorize the file ✓", "Display results and errors from the backend ✓"],
+            ["Able to send error messages ✓", "Follow the Apparity theme ✓"],
+            ["Output consistent and accurate results ✓", ""]
+          ],
+          "note": "Approved by mentor Subash Kalbarga and the Apparity panel ✓"
+        }
+      },
+      "methodology": {
+        "heading": "Methodology",
+        "flow": [
+          "Frontend + FastAPI",
+          "Backend + FastAPI",
+          "Errors: upload, error, results",
+          "Apparity theme",
+          "Mentor",
+          "Panel"
+        ],
+        "logging": {
+          "heading": "Logging (text file):",
+          "items": [
+            "Date and time",
+            "File name",
+            "Gemini response",
+            "Prompt"
           ]
         },
-        {
-          "heading": "Outcome",
-          "text": "The app gives reviewers context before they open a workbook. In testing, the Excel-to-LLM processing method increased analytical accuracy by over 50%."
+        "validity": {
+          "heading": "Validity and Reliability",
+          "items": [
+            "Test spreadsheets for validity",
+            "Accurate summaries",
+            "Consistent summaries",
+            "Prompts configured to be valid"
+          ]
         }
-      ]
+      },
+      "prompts": {
+        "heading": "Results: Prompt Optimization",
+        "optimizing": {
+          "heading": "Prompt Optimizing:",
+          "items": [
+            "Few-shot prompting",
+            "More specific prompt"
+          ]
+        },
+        "table": {
+          "columns": ["Prompt Configuration", "Summary Result", "Criteria Met", "Criteria Not Met"],
+          "rows": [
+            ["Open-ended content inquiry", "Focused on specific content, missed the core purpose", "Generated content and pulled evidence from the file", "Does not return the purpose of the file"],
+            ["Purpose summary, no examples", "Accurate but excessively detailed and wordy", "Generated the purpose of the file with evidence from the file", "Lengthy and hard to easily comprehend"],
+            ["Purpose summary, 1 example", "Accurate and reduced in length, but still lengthy", "Generated the purpose of the file with evidence from the file", "Lengthy and hard to easily comprehend"],
+            ["Purpose summary, 2 examples", "Concise summary of financial projections and included category focus", "Generated the purpose of the file in an easy-to-comprehend way by using evidence from the file", ""]
+          ]
+        }
+      },
+      "backendIterations": {
+        "heading": "Iteration Table: Backend",
+        "table": {
+          "columns": ["Iteration", "Outcome", "Measures Met", "Unresolved Issues"],
+          "rows": [
+            ["1", "Files uploaded to the backend, converted to CSV, and sent to Gemini. Gemini prompts are configurable.", "Can upload a file to Gemini; can configure prompts and generate a response.", "Missing error messages and results to be sent to the frontend."],
+            ["2", "Gemini response constrained to a JSON schema. JSON is able to be sent to the frontend via the new results endpoint.", "Outputs are constrained by a JSON schema; results can be sent to the frontend.", "Missing error messaging."],
+            ["3", "File deletion is implemented to clear temporary storage. Response and error logging added. A dedicated error endpoint was created for error passing.", "Errors can be sent to the frontend.", "Summarizations summarize the file as a whole and not the file’s purpose."],
+            ["4", "Implemented a new prompt with 2 example responses.", "Responses are more accurate, have a more consistent formatting, and state the proposed purpose.", ""]
+          ]
+        }
+      },
+      "frontendIterations": {
+        "heading": "Iteration Table: Frontend",
+        "table": {
+          "columns": ["Iteration", "Outcome", "Measures Met", "Unresolved Issues"],
+          "rows": [
+            ["1", "Web application can now take an Excel file and display the results from Gemini.", "The user can upload a file, and it will be sent to the backend. The results will display from the backend.", "Upload: user must click multiple times. Results: the user must click a “Reload component” button for updated results. Overall: not visually appealing; no way to show errors."],
+            ["2", "The unified “upload” button requires only one click. The results component now reloads automatically every 5 seconds until data is received. Errors now show if the backend calls for them.", "Errors will display from the backend.", "Error: user must reload the error section themselves. Unfixed: not visually appealing; not in Apparity style; not mentor-approved."],
+            ["3", "Errors now reload without the user needing to reload them. Error fetching is synchronized with results fetching.", "", "Unfixed: not visually appealing; not in Apparity style; not mentor-approved."],
+            ["4", "Added a material loading bar (upload) and a horizontal bar for the confidence score (results).", "User friendly.", "Allows results to be displayed properly and provides more information to the user. Unfixed: not visually appealing; not in Apparity style; not mentor-approved."],
+            ["5", "Created a style file and converted existing CSS to SCSS, importing that SCSS file into other SCSS files.", "", "Error messages; did not work."],
+            ["6", "Added colors and formatting to reflect the Apparity color palette and font style. Added a material navigation bar.", "Fixed errors; fitting the Apparity theme.", ""]
+          ]
+        }
+      },
+      "firstIteration": {
+        "heading": "Results: First Frontend Iteration",
+        "image": "./projects/apparity/frontend-first.png",
+        "imageAlt": "Screenshot of the first frontend iteration with two upload buttons, a reload button, and no theme styling.",
+        "caption": "First iteration of the frontend",
+        "works": [
+          "Can upload a file",
+          "Can display results"
+        ],
+        "issues": [
+          "User must use 2 upload buttons",
+          "Cannot display errors",
+          "Not in Apparity theme",
+          "User must click the reload component button"
+        ],
+        "text": "The first iteration uploaded a file and displayed a summary from Gemini. It had two upload buttons, no error display, no theme styling, and a manual reload button. The summary was also not accurate."
+      },
+      "video": {
+        "heading": "Project Demo",
+        "title": "Project demo video",
+        "embed": "",
+        "placeholder": "Project demo video coming soon."
+      },
+      "finalIteration": {
+        "heading": "Results: Final Frontend",
+        "image": "./projects/apparity/frontend-final.png",
+        "imageAlt": "Screenshot of the final frontend with an upload button, summary, confidence score bar, category, and evidence.",
+        "caption": "Final iteration of the frontend with results",
+        "items": [
+          "{{projectsDetail.apparity.firstIteration.works.0}}",
+          "Displays results in a visually appealing way",
+          "In the Apparity theme",
+          "Adds a loading bar for uploads and a bar for the confidence score"
+        ],
+        "text": "The final iteration fixed the issues from the first. It has a loading bar during upload, a horizontal bar for the confidence score, an easy-to-read layout, and Apparity colors, fonts, and navigation. The project met all requirements and was presented to Apparity executives."
+      },
+      "errors": {
+        "heading": "Results: Error Handling",
+        "image": "./projects/apparity/frontend-errors.png",
+        "imageAlt": "Screenshot of the final frontend showing a Gemini server error message in a red panel.",
+        "caption": "Final iteration of the frontend with errors",
+        "items": [
+          "Shows backend errors in the upload area",
+          "Reloads errors together with the results",
+          "Warns when a file has the wrong format or is too large"
+        ],
+        "text": "When a request fails, the frontend shows the error from the backend. The screenshot shows a Gemini quota error with the full server message for the user."
+      },
+      "conclusions": {
+        "heading": "Conclusions",
+        "table": {
+          "columns": [
+            "{{projectsDetail.apparity.subproblems.table.columns.0}}",
+            "{{projectsDetail.apparity.subproblems.table.columns.1}}"
+          ],
+          "rows": [
+            ["{{projectsDetail.apparity.subproblems.table.rows.0.0}}", "{{projectsDetail.apparity.subproblems.table.rows.0.1}}"],
+            ["{{projectsDetail.apparity.subproblems.table.rows.1.0}}", "{{projectsDetail.apparity.subproblems.table.rows.1.1}}"],
+            ["{{projectsDetail.apparity.subproblems.table.rows.2.0}}", "{{projectsDetail.apparity.subproblems.table.rows.2.1}}"],
+            ["{{projectsDetail.apparity.subproblems.table.rows.3.0}}", "{{projectsDetail.apparity.subproblems.table.rows.3.1}}"]
+          ],
+          "note": "{{projectsDetail.apparity.subproblems.table.note}}"
+        },
+        "groups": [
+          {
+            "heading": "Research",
+            "items": ["Few-shot prompting", "JSON schemas", "Pre-processing"]
+          },
+          {
+            "heading": "Future",
+            "items": ["Be able to upload formulas", "Support more than one LLM"]
+          },
+          {
+            "heading": "Apparity",
+            "items": ["AI baseline for expansion"]
+          }
+        ]
+      },
+      "legacy": {
+        "heading": "Legacy",
+        "items": [
+          {
+            "title": "Web Development",
+            "image": "./projects/apparity/legacy-web.png"
+          },
+          {
+            "title": "Document and Communicate",
+            "image": "./projects/apparity/legacy-communicate.png"
+          },
+          {
+            "title": "Corporate",
+            "image": "./projects/apparity/legacy-corporate.png"
+          }
+        ]
+      },
+      "acknowledgments": {
+        "heading": "Acknowledgments",
+        "items": [
+          {
+            "title": "Mrs. Gainsford and Dr. Maloney",
+            "text": "For their input on my project, internship, and research this semester."
+          },
+          {
+            "title": "Peer Reviewers",
+            "text": "Amit Bharwal, Pinkee Deb, and Kim Thrasher, for reviewing my work and helping me improve my presentation."
+          },
+          {
+            "title": "Subash Kalbarga",
+            "text": "My mentor at Apparity, for guidance and support throughout the internship."
+          }
+        ]
+      },
+      "sources": {
+        "heading": "Sources",
+        "items": [
+          "Angular. (n.d.). Angular. V17. Angular.io. https://v17.angular.io/guide/what-is-angular",
+          "Azure. (2025, July 2). Prompt engineering techniques - Azure OpenAI. Microsoft.com. https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/prompt-engineering?tabs=chat",
+          "BaFin. (2020). Homepage. BaFin. https://www.bafin.de/EN/Homepage/homepage_node.html",
+          "Baker, L. B. (2016, September 1). SolarCity adviser Lazard made mistake in Tesla deal analysis. Reuters. https://www.reuters.com/article/business/solarcity-adviser-lazard-made-mistake-in-tesla-deal-analysis-idUSKCN11635H/",
+          "BBC. (2025). Representation of BBC News content in AI assistants. https://www.bbc.co.uk/aboutthebbc/documents/bbc-research-into-ai-assistants.pdf",
+          "Boonstra, L. (2025). Prompt Engineering (Google, Ed.). Google. https://drive.google.com/file/d/1AbaBYbEa_EbPelsT40-vj64L-2IwUJHy/view",
+          "DAIR.AI. (n.d.). Zero-Shot Prompting – Nextra. Www.promptingguide.ai. https://www.promptingguide.ai/techniques/zeroshot",
+          "FastAPI. (2023). FastAPI. Fastapi.tiangolo.com. https://fastapi.tiangolo.com/",
+          "Google. (2025a). Generate structured output with the Gemini API. Google AI for Developers. https://ai.google.dev/gemini-api/docs/structured-output",
+          "Google. (2025b). Learn about Gemini, the everyday AI assistant from Google. Gemini. https://gemini.google/about/",
+          "Hake, J., Crowley, M., Coy, A., Shanks, D., Eoff, A., Kirmer-Voss, K., Dhanda, G., & Parente, D. J. (2024). Quality, accuracy, and bias in ChatGPT-Based summarization of medical abstracts. The Annals of Family Medicine, 22(2), 113–120. https://doi.org/10.1370/afm.3075",
+          "Inamori, K. (2025, April 4). About Apparity. Apparity. https://apparity.com/about-apparity/",
+          "Lin, S., Openai, J., & Evans, O. (2022). TruthfulQA: Measuring how models mimic human falsehoods. In arXiv.org. https://arxiv.org/pdf/2109.07958",
+          "Liu, J., Xu, M., Pi, Q., Li, W., Zhong, M., Zhu, Y., Liu, M., & Qian, T. (2025). Format as a prior: Quantifying and analyzing bias in LLMs for heterogeneous data. ArXiv.org. https://arxiv.org/abs/2508.15793",
+          "Liu, Y., He, H., Han, T., Zhang, X., Liu, M., Tian, J., Zhang, Y., Wang, J., Gao, X., Zhong, T., Pan, Y., Xu, S., Wu, Z., Liu, Z., Zhang, X., Zhang, S., Hu, X., Zhang, T., Qiang, N., & Liu, T. (2024). Understanding LLMs: A comprehensive overview from training to inference. ArXiv.org. https://arxiv.org/abs/2401.02038v2#S5",
+          "Microsoft. (2025a). Copilot+ PCs and features for businesses | Microsoft. Microsoft Windows for Business. https://www.microsoft.com/en-us/windows/business/devices/copilot-plus-pcs#copilot-plus-pcs",
+          "Microsoft. (2025b). Microsoft 365 Copilot | AI productivity tools for work. Microsoft.com. https://www.microsoft.com/en-us/microsoft-365-copilot",
+          "Sajip, V. (2013, June 4). Logging. PyPI. https://pypi.org/project/logging/",
+          "Spooner, L. (n.d.). The Sarbanes Oxley Act. Www.sarbanes-Oxley-Act.com. https://www.sarbanes-oxley-act.com/",
+          "The Pareto Investor. (2024, July 14). JPMorgan’s London Whale: How an Excel error triggered a $6 billion loss. Substack.com. https://paretoinvestor.substack.com/p/jpmorgan-london-whale-excel-error",
+          "World Economic Forum. (2025). Industries in the intelligent age White Paper series. World Economic Forum. https://www.weforum.org/publications/industries-in-the-intelligent-age-white-paper-series/",
+          "Zimmerman, J. W., Hudon, D., Cramer, K., Ruiz, A. J., Beauregard, C., Fehr, A., Fudolig, M. I., Demarest, B., Bird, Y. M., Trujillo, M. Z., Danforth, C. M., & Dodds, P. S. (2024). Tokens, the oft-overlooked appetizer: Large language models, the distributional hypothesis, and meaning. ArXiv.org. https://arxiv.org/abs/2412.10924"
+        ]
+      }
     }
   }
 }

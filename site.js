@@ -223,6 +223,151 @@ function renderSections(data) {
   });
 }
 
+// Fill every data-cards container with one card per content item.
+function renderCards(data) {
+  document.querySelectorAll("[data-cards]").forEach(container => {
+    const path = container.dataset.cards;
+    const items = lookup(data, path);
+    if (!Array.isArray(items)) throw new Error("Expected a list at " + path);
+
+    container.replaceChildren(...items.map(item => {
+      if (!item || typeof item.title !== "string") {
+        throw new Error("Each card needs a title at " + path);
+      }
+      const card = document.createElement("article");
+      card.className = "deck-card";
+
+      if (item.image) {
+        const image = document.createElement("img");
+        image.alt = item.alt || "";
+        image.loading = "lazy";
+        image.decoding = "async";
+        loadImage(image, item.image);
+        card.appendChild(image);
+      }
+
+      const title = document.createElement("h3");
+      title.textContent = item.title;
+      card.appendChild(title);
+
+      if (item.text) {
+        const text = document.createElement("p");
+        text.textContent = item.text;
+        card.appendChild(text);
+      }
+
+      if (item.note) {
+        const note = document.createElement("span");
+        note.className = "deck-card-note";
+        note.textContent = item.note;
+        card.appendChild(note);
+      }
+      return card;
+    }));
+  });
+}
+
+// Fill every data-table table from columns, rows, and an optional note.
+function renderTables(data) {
+  document.querySelectorAll("table[data-table]").forEach(table => {
+    const path = table.dataset.table;
+    const spec = lookup(data, path);
+    if (!Array.isArray(spec.columns) || !Array.isArray(spec.rows)) {
+      throw new Error("Expected columns and rows at " + path);
+    }
+
+    const head = document.createElement("thead");
+    const headRow = document.createElement("tr");
+    spec.columns.forEach(column => {
+      if (typeof column !== "string") {
+        throw new Error("Expected text columns at " + path);
+      }
+      const cell = document.createElement("th");
+      cell.scope = "col";
+      cell.textContent = column;
+      headRow.appendChild(cell);
+    });
+    head.appendChild(headRow);
+
+    const body = document.createElement("tbody");
+    spec.rows.forEach(row => {
+      if (!Array.isArray(row) || row.length !== spec.columns.length) {
+        throw new Error("Each row needs " + spec.columns.length + " cells at " + path);
+      }
+      const line = document.createElement("tr");
+      row.forEach(value => {
+        if (typeof value !== "string" && typeof value !== "number") {
+          throw new Error("Expected text cells at " + path);
+        }
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        line.appendChild(cell);
+      });
+      body.appendChild(line);
+    });
+
+    const parts = [head, body];
+    if (spec.note) {
+      const foot = document.createElement("tfoot");
+      const line = document.createElement("tr");
+      const cell = document.createElement("td");
+      cell.colSpan = spec.columns.length;
+      cell.textContent = spec.note;
+      line.appendChild(cell);
+      foot.appendChild(line);
+      parts.push(foot);
+    }
+    table.replaceChildren(...parts);
+  });
+}
+
+// Turn a YouTube watch or embed link into an embed URL. Other URLs pass through.
+function videoSource(value) {
+  if (!value) return "";
+  const url = new URL(value);
+  if (url.hostname === "youtu.be") {
+    return "https://www.youtube.com/embed/" + url.pathname.slice(1);
+  }
+  if (/(^|\.)youtube\.com$/.test(url.hostname) && url.pathname === "/watch") {
+    const id = url.searchParams.get("v") || "";
+    return "https://www.youtube.com/embed/" + id;
+  }
+  return url.href;
+}
+
+// Fill every data-video holder with an embed frame or a placeholder.
+function renderVideos(data) {
+  document.querySelectorAll("[data-video]").forEach(holder => {
+    const path = holder.dataset.video;
+    const item = lookup(data, path);
+    const box = document.createElement("div");
+    box.className = "deck-video-frame";
+    const src = videoSource(item.embed);
+
+    if (src) {
+      const frame = document.createElement("iframe");
+      frame.src = src;
+      frame.title = item.title;
+      frame.loading = "lazy";
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.allowFullscreen = true;
+      box.appendChild(frame);
+    } else {
+      const placeholder = document.createElement("div");
+      placeholder.className = "video-placeholder";
+      const play = document.createElement("span");
+      play.className = "video-play";
+      play.setAttribute("aria-hidden", "true");
+      const text = document.createElement("p");
+      text.textContent = item.placeholder;
+      placeholder.append(play, text);
+      box.appendChild(placeholder);
+    }
+    holder.replaceChildren(box);
+  });
+}
+
 function renderContent(data) {
   renderNav(data);
   renderFooter();
@@ -240,6 +385,9 @@ function renderContent(data) {
   });
   renderLists(data);
   renderSections(data);
+  renderCards(data);
+  renderTables(data);
+  renderVideos(data);
 
   menu = document.getElementById("mobile-menu");
   toggle = document.querySelector(".menu-toggle");
