@@ -214,43 +214,6 @@
 
     .carousel-controls[hidden] { display: none; }
 
-    .motion-toggle {
-      position: absolute;
-      top: calc(var(--tile-width) * .625 - 44px);
-      right: calc(50% - var(--tile-width) / 2 + 6px);
-      background: transparent;
-      width: 44px;
-      height: 44px;
-      border: none;
-      display: grid;
-      place-items: center;
-      color: var(--ink);
-      cursor: pointer;
-    }
-    .motion-toggle[hidden] { display: none; }
-    .motion-toggle::before {
-      content: "";
-      background: rgba(255,255,255,.88);
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-    }
-    .motion-toggle::after {
-      content: "";
-      position: absolute;
-      width: 5px;
-      height: 11px;
-      border-inline: 3px solid;
-    }
-    .motion-toggle.paused::after {
-      width: 0;
-      height: 0;
-      margin-left: 3px;
-      border: 6px solid transparent;
-      border-left: 10px solid;
-      border-right: 0;
-    }
-
     .project-image img {
       position: absolute;
       inset: 0;
@@ -366,7 +329,6 @@
     <section class="projects-box" id="projects" aria-label="Projects">
       <div class="carousel-shell">
         <div id="project-track" class="project-track" tabindex="0" role="region" aria-label="Projects carousel"></div>
-        <button type="button" class="motion-toggle" hidden aria-label="Pause slideshow"></button>
         <div class="carousel-controls" id="carousel-controls">
           <button id="prev" type="button" aria-label="Previous project" aria-controls="project-track">←</button>
           <button id="next" type="button" aria-label="Next project" aria-controls="project-track">→</button>
@@ -447,13 +409,11 @@
       controls.hidden = projectCount < 2;
 
       const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-      const playback = document.querySelector(".motion-toggle");
       const shell = document.querySelector(".carousel-shell");
       let current = copies > 1 ? projectCount : 0;
       let frame = 0, settleTimer, autoplayTimer;
       let paused = reduced.matches, visible = false, hovering = false;
       let queued = 0, touching = false;
-      playback.hidden = projectCount < 2 || !slideInterval;
 
       // Measure card centers, independent of the scale effect on the previews.
       function step() {
@@ -485,9 +445,7 @@
 
       function schedule() {
         clearTimeout(autoplayTimer);
-        playback.classList.toggle("paused", paused);
-        playback.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
-        if (paused || playback.hidden || hovering || touching || !visible ||
+        if (paused || projectCount < 2 || !slideInterval || hovering || touching || !visible ||
             document.hidden || menu.open || frame || track.contains(document.activeElement)) return;
         autoplayTimer = setTimeout(() => move(1), slideInterval);
       }
@@ -541,11 +499,6 @@
       }
       previous.addEventListener("click", () => manual(-1));
       next.addEventListener("click", () => manual(1));
-      playback.addEventListener("click", () => {
-        paused = !paused;
-        hovering = false;
-        schedule();
-      });
       track.addEventListener("keydown", event => {
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
         event.preventDefault();
