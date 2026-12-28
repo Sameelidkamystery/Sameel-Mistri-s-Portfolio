@@ -1,1 +1,103 @@
 # portfolio
+
+Static personal website for Sameel Mistri. One JSON file holds all content. Each HTML page holds the outline, styles, and script for that page. `index.html` is the home page.
+
+## Ruleset
+
+This section is the ruleset for every change to this project, by a person or an AI.
+
+### 1. One source of truth
+
+- `content.json` is the only place for content: names, labels, links, text, image paths, project data, colors.
+- Each HTML page holds the outline for that page only. `index.html` holds the outline for the home page. Do not put outlines for other pages in `index.html`.
+- Never write the same content in two places. If a value is in `content.json`, do not repeat it as literal text in HTML, CSS, or JavaScript.
+- If a value is used more than once, store it once in `content.json` and show it in each place with a binding or a `{{field}}` reference.
+
+### 2. File map
+
+| Path | Holds |
+| --- | --- |
+| `content.json` | All content. |
+| `index.html` | Home page outline, CSS, and script. |
+| `images/` | Images used by `content.json`. Create this folder when you add images. |
+| `projects/` | Project detail pages (`apparity.html`, `owners-packet.html`, `data-center.html`, `robotics.html`). Each page holds its own outline. Create this folder when you add detail pages. |
+| `Sameel__Resume.pdf` | Resume file linked from `content.json`. |
+| `favicon.ico`, `favicon.svg` | Site icons. |
+
+### 3. Make content reusable in `content.json`
+
+- Store a thing once under a clear key. Point other fields to it with `{{path}}`.
+  - Example: `"title": "{{name}}'s Portfolio"` uses `name`.
+- `{{path}}` uses dot paths, such as `{{name}}`, `{{links.resume.label}}`, `{{projects.items.0.title}}`.
+- A reference must point to text or a number. A circular reference is an error.
+- Use `links` for every URL and label pair, even if it appears in one place now. A new link needs one `{ "label": "...", "href": "..." }` entry under `links`, then `data-link="<key>"` in HTML.
+- Keep keys short, lower camelCase, and stable. Do not rename a key unless you update every reference to it.
+
+### 4. Bind, do not copy, in HTML
+
+Every piece of displayed content in every page must come from `content.json` through one of these attributes:
+
+| Attribute | Use | Example |
+| --- | --- | --- |
+| `data-text="path"` | Put a content value as text in an element. | `<span data-text="intro.accent"></span>` |
+| `data-link="key"` | Fill `href` and label from `links.<key>`. | `<a data-link="resume"></a>` |
+| `data-image="path"` | Set `src` from a content path. | `<img data-image="photo" data-alt="name" alt="">` |
+| `data-alt="path"` | Set `alt` from a content path. | Same as above. |
+
+Hard-coded Rules for bindings:
+
+- Put no content text inside an element with `data-text` or `data-link`. The script fills it. Custom text inside `data-link` is allowed only when the label must differ from `links.<key>.label` (for example, the brand uses `data-text="title"` with `data-link="home"`).
+- A `data-link` with class `icon-link` gets an SVG from the `icons` object in the script. Add a new icon there with the same key as the link. Do not put the SVG in HTML.
+- A `data-link` with class `button` gets a `↗` marker on desktop and in the mobile menu. Do not type the arrow in your text.
+- The mobile menu is a copy of `.nav-pages` and `.nav-socials` made by the script. Never write mobile links by hand. Edit the desktop nav only.
+- External links (`http...`) and `.pdf` links get `target="_blank"` and `rel="noopener noreferrer"` in `external()`. Do not add these by hand.
+- The script shows a `load-error` message and logs the error if a path is missing, empty, or wrong. Do not hide this error. Fix `content.json`.
+
+### 5. Modular pieces in the script
+
+The script in `index.html` is the reference style for other pages. Keep each concern in its own function. Do not mix content lookup into other logic.
+
+- `lookup(data, path)` — read a dot path from resolved content.
+- `resolveContent(data)` — expand `{{field}}` references and block cycles.
+- `loadImage(image, src)` — fade in loaded images, drop broken images.
+- `external(link)` — set new-tab behavior.
+- `renderLink(anchor, data)` — fill a link from `links`.
+- `renderContent(data)` — fill all text, links, images, meta description, year, and the mobile menu.
+- `setupCarousel(projects, learnMore)` — build and control the project carousel.
+- `start()` — fetch, resolve, render, start carousel.
+
+Rules for the script:
+
+- Add a new behavior as a new named function. Call it from `start()` or `renderContent()`. Do not grow an existing function with unrelated work.
+- Read settings from `content.json` when the setting is content or data. Keep only behavior constants in the script (for example `slideInterval`).
+- Follow the existing style: plain browser JavaScript, no framework, no build step, no external libraries. Use `textContent`, not `innerHTML`, for content. The only `innerHTML` use is the trusted `icons` map.
+- Respect `prefers-reduced-motion` and `hidden` for optional parts, as the carousel does.
+
+### 6. Projects
+
+- Each project is one object in `projects.items` with `title`, `image`, `href`, and `color`.
+- Add or change a project in `content.json` only. The carousel builds a card for each item and copies items for looping. Do not add project cards in HTML.
+- `projects.learnMore` is the shared link text for all cards. Do not repeat it per project.
+- If `href` is empty, the card link is disabled. The carousel hides itself and the scroll link if `projects.items` is empty.
+- A project detail page in `projects/` holds its own outline. It must load `../content.json`, use the same binding attributes, and follow the style of `index.html` unless the user says otherwise. It must not copy shared text or links from `index.html`.
+
+### 7. Future pages and shared code
+
+- Each page holds the outline for its own content. Do not add another page's sections to `index.html`.
+- A new page follows the style of `index.html` unless the user says otherwise. Match its CSS variables, layout, spacing, naming, and plain-JavaScript pattern.
+- Do not copy the shared script, CSS, or nav into a new page. Move shared code into one or more files (for example `site.js`, `site.css`) and load them from every page. Load content from `content.json` with the same `data-text`, `data-link`, and `data-image` bindings.
+- Put content for a new page under a new top-level key in `content.json` (for example `projectsDetail`). Do not merge it into the home page keys.
+- Set relative paths from the page location: `./content.json` on the home page, `../content.json` and `../images/...` from `projects/`.
+- Keep new concepts in `content.json` as new top-level keys. Do not reuse a key for a different meaning.
+- Future features must keep the single-source rule: one value in `content.json`, shown everywhere by binding or `{{field}}`.
+
+### 8. Checklist before you finish
+
+1. No content text, link URL, image path, or repeated label is typed in HTML, CSS, or JavaScript. It exists only in `content.json`.
+2. Every new link has one `links` entry and uses `data-link`.
+3. Every repeated value uses `{{path}}` or the same `data-*` binding.
+4. New outlines are in the correct page file, not in `index.html`.
+5. New pages follow the style of `index.html`, unless the user says otherwise.
+6. All new functions are named, focused, and called from `start()` or `renderContent()`.
+7. The page loads without the `load-error` message.
+8. No new library, framework, or build step was added.
