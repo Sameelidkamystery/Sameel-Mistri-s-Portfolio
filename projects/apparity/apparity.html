@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Base path: every relative URL starts at the site root. -->
+  <base href="../../">
+  <meta name="description" content="" data-text="projectsDetail.apparity.description">
+  <title data-text="projectsDetail.apparity.pageTitle"></title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="site.css">
+</head>
+
+<body id="apparity">
+  <!--
+    PROJECT PAGE TEMPLATE
+    All text for this page lives in content.json under projectsDetail.apparity.
+    Shared CSS is in site.css. Shared script, nav, and footer are in site.js.
+
+      Change text:              edit projectsDetail.apparity in content.json.
+      Add a tool or highlight:  add a string to tools or highlights.items.
+      Add a section:            add { "heading": "...", "text": "...", "items": [...] }
+                                to sections.
+      Add a picture or document: put the file in projects/apparity/ and use
+                                ./projects/apparity/<file> in content.json.
+      Add a link:               add { "label": "...", "href": "..." } under links
+                                and a data-link in this page.
+
+    To make a new project page, copy this folder to projects/<slug>/, rename this
+    file to <slug>.html, and follow "Add a project page" in README.md.
+  -->
+  <main class="detail-main">
+    <a data-link="backToProjects" class="back-link"></a>
+
+    <header class="detail-hero">
+      <div class="detail-hero-copy">
+        <p class="detail-eyebrow" data-text="projectsDetail.apparity.eyebrow"></p>
+        <h1 data-text="projectsDetail.apparity.title"></h1>
+        <p class="detail-summary" data-text="projectsDetail.apparity.summary"></p>
+
+        <dl class="detail-facts">
+          <div>
+            <dt data-text="projectsDetail.labels.role"></dt>
+            <dd data-text="projectsDetail.apparity.role"></dd>
+          </div>
+          <div>
+            <dt data-text="projectsDetail.labels.timeline"></dt>
+            <dd data-text="projectsDetail.apparity.timeline"></dd>
+          </div>
+          <div>
+            <dt data-text="projectsDetail.labels.tools"></dt>
+            <dd>
+              <ul class="tag-list" data-list="projectsDetail.apparity.tools"></ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="detail-figure">
+        <img data-image="projectsDetail.apparity.image" data-alt="projectsDetail.apparity.title" alt="">
+      </figure>
+    </header>
+
+    <div class="detail-content">
+      <section class="detail-section" aria-labelledby="overview-heading">
+        <h2 id="overview-heading" data-text="projectsDetail.apparity.overview.heading"></h2>
+        <p data-text="projectsDetail.apparity.overview.text"></p>
+      </section>
+
+      <section class="detail-section" aria-labelledby="highlights-heading">
+        <h2 id="highlights-heading" data-text="projectsDetail.apparity.highlights.heading"></h2>
+        <ul class="detail-list" data-list="projectsDetail.apparity.highlights.items"></ul>
+      </section>
+
+      <div class="detail-sections" data-sections="projectsDetail.apparity.sections"></div>
+    </div>
+  </main>
+
+  <script src="site.js"></script>
+  <script>start();</script>
+</body>
+</html>

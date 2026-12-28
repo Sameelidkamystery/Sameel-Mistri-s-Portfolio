@@ -1,6 +1,6 @@
 # portfolio
 
-Static personal website for Sameel Mistri. One JSON file holds all content. Each HTML page holds the outline, styles, and script for that page. `index.html` is the home page.
+Static personal website for Sameel Mistri. One JSON file holds all content. Shared styles and script live in `site.css` and `site.js`. Each HTML page holds only its own outline, page-only styles, and page-only script. `index.html` is the home page. Each project has its own folder under `projects/` with its page, pictures, and documents.
 
 ## Ruleset
 
@@ -18,9 +18,11 @@ This section is the ruleset for every change to this project, by a person or an 
 | Path | Holds |
 | --- | --- |
 | `content.json` | All content. |
-| `index.html` | Home page outline, CSS, and script. |
-| `images/` | Images used by `content.json`. Create this folder when you add images. |
-| `projects/` | Project detail pages (`apparity.html`, `owners-packet.html`, `data-center.html`, `robotics.html`). Each page holds its own outline. Create this folder when you add detail pages. |
+| `index.html` | Home page outline, home-only CSS, and home-only carousel script. |
+| `site.css` | Shared CSS for every page: nav, mobile menu, buttons, footer, and project detail layout. |
+| `site.js` | Shared script for every page: content loading, bindings, nav, mobile menu, footer, image loading, lists, and sections. |
+| `projects/<slug>/` | One folder per project. Holds `<slug>.html` and the pictures and documents for that project (for example `projects/apparity/apparity.html`). Create it when you add a project. |
+| `images/` | Site-wide images used by `content.json` (for example the home photo). Create this folder when you add site images. |
 | `Sameel__Resume.pdf` | Resume file linked from `content.json`. |
 | `favicon.ico`, `favicon.svg` | Site icons. |
 
@@ -32,6 +34,9 @@ This section is the ruleset for every change to this project, by a person or an 
 - A reference must point to text or a number. A circular reference is an error.
 - Use `links` for every URL and label pair, even if it appears in one place now. A new link needs one `{ "label": "...", "href": "..." }` entry under `links`, then `data-link="<key>"` in HTML.
 - Keep keys short, lower camelCase, and stable. Do not rename a key unless you update every reference to it.
+- Write every path from the site root, such as `./projects/apparity/apparity-cover.svg`. Do not write page-relative paths like `../../images/...` in `content.json`.
+- Project page content lives under `projectsDetail.<slug>` (for example `projectsDetail.apparity`). Shared labels for project pages live under `projectsDetail.labels`.
+- Reuse the project title and image from `projects.items` with `{{projects.items.<index>.title}}` and `{{projects.items.<index>.image}}` instead of typing them again.
 
 ### 4. Bind, do not copy, in HTML
 
@@ -39,55 +44,75 @@ Every piece of displayed content in every page must come from `content.json` thr
 
 | Attribute | Use | Example |
 | --- | --- | --- |
-| `data-text="path"` | Put a content value as text in an element. | `<span data-text="intro.accent"></span>` |
+| `data-text="path"` | Put a content value as text in an element. On `<meta>`, it fills `content`. | `<span data-text="intro.accent"></span>` |
 | `data-link="key"` | Fill `href` and label from `links.<key>`. | `<a data-link="resume"></a>` |
 | `data-image="path"` | Set `src` from a content path. | `<img data-image="photo" data-alt="name" alt="">` |
 | `data-alt="path"` | Set `alt` from a content path. | Same as above. |
+| `data-list="path"` | Fill a `<ul>` or `<ol>` with one `<li>` for each text item in a content list. | `<ul data-list="projectsDetail.apparity.tools"></ul>` |
+| `data-sections="path"` | Fill a container with one `<section>` for each item in a content list. Each item needs `heading` and can have `text` and `items`. | `<div data-sections="projectsDetail.apparity.sections"></div>` |
 
-Hard-coded Rules for bindings:
+Hard-coded rules for bindings:
 
-- Put no content text inside an element with `data-text` or `data-link`. The script fills it. Custom text inside `data-link` is allowed only when the label must differ from `links.<key>.label` (for example, the brand uses `data-text="title"` with `data-link="home"`).
-- A `data-link` with class `icon-link` gets an SVG from the `icons` object in the script. Add a new icon there with the same key as the link. Do not put the SVG in HTML.
+- Put no content text inside an element with `data-text`, `data-link`, `data-list`, or `data-sections`. The script fills it. Custom text inside `data-link` is allowed only when the label must differ from `links.<key>.label` (for example, the brand uses `data-text="title"` with `data-link="home"`).
+- A `data-link` with class `icon-link` gets an SVG from the `icons` object in `site.js`. Add a new icon there with the same key as the link. Do not put the SVG in HTML.
 - A `data-link` with class `button` gets a `↗` marker on desktop and in the mobile menu. Do not type the arrow in your text.
-- The mobile menu is a copy of `.nav-pages` and `.nav-socials` made by the script. Never write mobile links by hand. Edit the desktop nav only.
+- The header, desktop nav, and mobile menu are built by `renderNav(data)` in `site.js` from `nav.pages` and `nav.socials` in `content.json`. Never write nav links in HTML. To change the nav, edit `content.json` only. The mobile menu is a copy of `.nav-pages` and `.nav-socials` made by the script.
+- A nav link gets the active state when the page `<body id>` matches its key in `nav.pages` (for example, `<body id="home">` marks the Home link).
 - External links (`http...`) and `.pdf` links get `target="_blank"` and `rel="noopener noreferrer"` in `external()`. Do not add these by hand.
 - The script shows a `load-error` message and logs the error if a path is missing, empty, or wrong. Do not hide this error. Fix `content.json`.
 
 ### 5. Modular pieces in the script
 
-The script in `index.html` is the reference style for other pages. Keep each concern in its own function. Do not mix content lookup into other logic.
+`site.js` is the shared script for every page. The carousel stays in `index.html` because only the home page uses it. Keep each concern in its own function. Do not mix content lookup into other logic.
 
-- `lookup(data, path)` — read a dot path from resolved content.
-- `resolveContent(data)` — expand `{{field}}` references and block cycles.
+Shared functions in `site.js`:
+
 - `loadImage(image, src)` — fade in loaded images, drop broken images.
 - `external(link)` — set new-tab behavior.
+- `lookup(data, path)` — read a dot path from resolved content.
+- `resolveContent(data)` — expand `{{field}}` references and block cycles.
 - `renderLink(anchor, data)` — fill a link from `links`.
-- `renderContent(data)` — fill all text, links, images, meta description, year, and the mobile menu.
+- `renderNav(data)` — build the header, desktop nav, and mobile menu from `nav` and `links`.
+- `renderFooter()` — build the footer.
+- `fillList(list, values, path)` — fill a list with text items.
+- `renderLists(data)` — fill every `data-list` list.
+- `renderSections(data)` — fill every `data-sections` container.
+- `renderContent(data)` — fill all text, links, images, lists, sections, meta description, year, and the mobile menu.
+- `setupMenu()` — open and close the mobile menu.
+- `showLoadError(error)` — show the load-error message.
+- `start(setupPage)` — fetch, resolve, render, start the menu, and call `setupPage(content)` when given.
+
+Home-only function in `index.html`:
+
 - `setupCarousel(projects, learnMore)` — build and control the project carousel.
-- `start()` — fetch, resolve, render, start carousel.
 
 Rules for the script:
 
-- Add a new behavior as a new named function. Call it from `start()` or `renderContent()`. Do not grow an existing function with unrelated work.
+- Add a new behavior as a new named function. Call it from `start()` or `renderContent()`.
+- Shared code goes in `site.js` and `site.css` once. Page-only code stays in that page. Do not copy shared code into a new page.
 - Read settings from `content.json` when the setting is content or data. Keep only behavior constants in the script (for example `slideInterval`).
 - Follow the existing style: plain browser JavaScript, no framework, no build step, no external libraries. Use `textContent`, not `innerHTML`, for content. The only `innerHTML` use is the trusted `icons` map.
 - Respect `prefers-reduced-motion` and `hidden` for optional parts, as the carousel does.
 
 ### 6. Projects
 
+- Each project has its own folder `projects/<slug>/`. The folder holds the project page `<slug>.html` and every picture and document that project page uses.
 - Each project is one object in `projects.items` with `title`, `image`, `href`, and `color`.
+  - `image`: `./projects/<slug>/<file>`, for example `./projects/apparity/apparity-cover.svg`.
+  - `href`: `./projects/<slug>/<slug>.html`, for example `./projects/apparity/apparity.html`.
 - Add or change a project in `content.json` only. The carousel builds a card for each item and copies items for looping. Do not add project cards in HTML.
 - `projects.learnMore` is the shared link text for all cards. Do not repeat it per project.
 - If `href` is empty, the card link is disabled. The carousel hides itself and the scroll link if `projects.items` is empty.
-- A project detail page in `projects/` holds its own outline. It must load `../content.json`, use the same binding attributes, and follow the style of `index.html` unless the user says otherwise. It must not copy shared text or links from `index.html`.
+- A project detail page lives in `projects/<slug>/<slug>.html` and holds only its own outline. It loads the shared `site.css` and `site.js`, adds `<base href="../../">` so relative paths start at the site root, and keeps its script to `start();` plus page-only setup if needed. It must not copy shared text, links, nav, CSS, or script from `index.html`.
+- Project page content lives under `projectsDetail.<slug>` in `content.json` (for example `projectsDetail.apparity`). Shared labels for project pages live under `projectsDetail.labels`.
 
 ### 7. Future pages and shared code
 
 - Each page holds the outline for its own content. Do not add another page's sections to `index.html`.
 - A new page follows the style of `index.html` unless the user says otherwise. Match its CSS variables, layout, spacing, naming, and plain-JavaScript pattern.
-- Do not copy the shared script, CSS, or nav into a new page. Move shared code into one or more files (for example `site.js`, `site.css`) and load them from every page. Load content from `content.json` with the same `data-text`, `data-link`, and `data-image` bindings.
+- Shared CSS goes in `site.css`. Shared script goes in `site.js`. Every page loads both files. Do not copy shared CSS, script, or nav into a new page.
 - Put content for a new page under a new top-level key in `content.json` (for example `projectsDetail`). Do not merge it into the home page keys.
-- Set relative paths from the page location: `./content.json` on the home page, `../content.json` and `../images/...` from `projects/`.
+- Paths: `site.js` loads `content.json` from the site root, next to `site.js`. Write relative paths in HTML and `content.json` from the site root. A page in a nested folder sets `<base href="../../">` (one `../` per folder level) so every relative path starts at the site root. On the home page at the root, no base tag is needed.
 - Keep new concepts in `content.json` as new top-level keys. Do not reuse a key for a different meaning.
 - Future features must keep the single-source rule: one value in `content.json`, shown everywhere by binding or `{{field}}`.
 
@@ -101,3 +126,37 @@ Rules for the script:
 6. All new functions are named, focused, and called from `start()` or `renderContent()`.
 7. The page loads without the `load-error` message.
 8. No new library, framework, or build step was added.
+9. Each project page and its images and documents live in `projects/<slug>/`.
+10. No shared CSS, script, or nav was copied into a page.
+
+## Add content to a project page
+
+All text for `projects/apparity/apparity.html` lives in `content.json` under `projectsDetail.apparity`.
+
+- Change text: edit fields in `projectsDetail.apparity`.
+- Add or remove a highlight: edit `highlights.items`.
+- Add or remove a tool: edit `tools`.
+- Add or remove a section: edit `sections`. Each section needs `heading` and can have `text` and `items`.
+- Add a picture or document: put the file in `projects/apparity/`, then set its path from the site root in `content.json` (for example `./projects/apparity/report.pdf`). For a link, add a `links` entry and a `data-link` in HTML.
+- Change the cover picture: add the new file in `projects/apparity/`, then update the project `image` path in `projects.items`.
+- No change to `site.css` or `site.js` is needed.
+
+## Add a project page
+
+1. Copy the folder `projects/apparity/` to `projects/<slug>/`. Rename `apparity.html` to `<slug>.html`. Remove files you do not need, and add the new project pictures and documents to that folder.
+2. In `<slug>.html`, replace every `apparity` in the content paths with `<slug>`. Set `<body id="<slug>">`.
+3. In `content.json`, add a project object at the end of `projects.items`:
+
+   ```json
+   {
+     "title": "New Project",
+     "image": "./projects/<slug>/<cover-file>",
+     "href": "./projects/<slug>/<slug>.html",
+     "color": "#dce6e5"
+   }
+   ```
+
+   Add it at the end so existing `{{projects.items.<index>...}}` references stay valid.
+4. Copy `projectsDetail.apparity` to `projectsDetail.<slug>`. Set `title` to `"{{projects.items.<index>.title}}"`, `image` to `"{{projects.items.<index>.image}}"`, and `pageTitle` to `"{{projects.items.<index>.title}} — {{name}}"`, where `<index>` is the new item's position. Edit the rest of the text.
+5. Add any new links under `links`, then use them with `data-link` in HTML.
+6. Open the page with a local web server. Check that no `load-error` message shows.

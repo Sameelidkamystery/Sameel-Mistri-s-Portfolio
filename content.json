@@ -3,6 +3,10 @@
   "title": "{{name}}'s Portfolio",
   "description": "{{title}} — industrial and systems engineering, software, and data analysis.",
   "photo": "./images/sameel-mistri.jpg",
+  "nav": {
+    "pages": ["home", "resume"],
+    "socials": ["linkedin", "github"]
+  },
   "links": {
     "home": {
       "label": "Home",
@@ -23,6 +27,10 @@
     "projects": {
       "label": "Scroll to see my projects",
       "href": "#projects"
+    },
+    "backToProjects": {
+      "label": "Back to projects",
+      "href": "./index.html#projects"
     }
   },
   "intro": {
@@ -35,28 +43,73 @@
     "items": [
       {
         "title": "AI Spreadsheet Summarizer",
-        "image": "./images/apparity.jpg",
-        "href": "./projects/apparity.html",
+        "image": "./projects/apparity/apparity-cover.svg",
+        "href": "./projects/apparity/apparity.html",
         "color": "#dce6e5"
       },
       {
         "title": "Owner’s Packet Visualizer",
-        "image": "./images/owners-packet.jpg",
-        "href": "./projects/owners-packet.html",
+        "image": "./projects/owners-packet/owners-packet-cover.jpg",
+        "href": "./projects/owners-packet/owners-packet.html",
         "color": "#e6e2d8"
       },
       {
         "title": "Data Center Electricity Analysis",
-        "image": "./images/data-center.jpg",
-        "href": "./projects/data-center.html",
+        "image": "./projects/data-center/data-center-cover.jpg",
+        "href": "./projects/data-center/data-center.html",
         "color": "#dce2eb"
       },
       {
         "title": "Circuit Runners Robotics",
-        "image": "./images/robotics.jpg",
-        "href": "./projects/robotics.html",
+        "image": "./projects/robotics/robotics-cover.jpg",
+        "href": "./projects/robotics/robotics.html",
         "color": "#e8e3d4"
       }
     ]
+  },
+  "projectsDetail": {
+    "labels": {
+      "role": "Role",
+      "timeline": "Timeline",
+      "tools": "Tools"
+    },
+    "apparity": {
+      "pageTitle": "{{projects.items.0.title}} — {{name}}",
+      "description": "{{projects.items.0.title}}: an AI web application that extracts financial data from Excel workbooks to find document purpose and risk.",
+      "eyebrow": "Apparity Inc. · AI Web-Application Intern",
+      "title": "{{projects.items.0.title}}",
+      "summary": "An AI web application that reads sensitive Excel workbooks, explains what each document is for, and points out its risk.",
+      "image": "{{projects.items.0.image}}",
+      "role": "AI Web-Application Intern, Apparity Inc.",
+      "timeline": "August 2025 – December 2025",
+      "tools": ["Gemini API", "Angular", "Python", "FastAPI"],
+      "overview": {
+        "heading": "Overview",
+        "text": "At Apparity, I designed a web application that extracts financial information from sensitive Excel documents to identify each document’s purpose and associated risk. The goal was to help reviewers understand complex workbooks faster and with more confidence."
+      },
+      "highlights": {
+        "heading": "Highlights",
+        "items": [
+          "Designed a web application that extracts financial information from sensitive Excel documents.",
+          "Identifies the purpose of each document and its associated risk.",
+          "Pairs spreadsheet data with a large language model to produce a short, clear summary."
+        ]
+      },
+      "sections": [
+        {
+          "heading": "Approach",
+          "text": "I designed the Excel-to-LLM workflow at the core of the app in three steps.",
+          "items": [
+            "Read financial data from a sensitive Excel workbook.",
+            "Prepare the data for the Gemini API.",
+            "Return a clear summary to the Angular interface."
+          ]
+        },
+        {
+          "heading": "Outcome",
+          "text": "The app gives reviewers context before they open a workbook. In testing, the Excel-to-LLM processing method increased analytical accuracy by over 50%."
+        }
+      ]
+    }
   }
 }
