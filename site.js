@@ -321,7 +321,7 @@ function renderTables(data) {
   });
 }
 
-// Turn a YouTube watch or embed link into an embed URL. Other URLs pass through.
+// Turn a YouTube or Google Drive share link into an embed URL. Other URLs pass through.
 function videoSource(value) {
   if (!value) return "";
   const url = new URL(value);
@@ -331,6 +331,11 @@ function videoSource(value) {
   if (/(^|\.)youtube\.com$/.test(url.hostname) && url.pathname === "/watch") {
     const id = url.searchParams.get("v") || "";
     return "https://www.youtube.com/embed/" + id;
+  }
+  if (/(^|\.)drive\.google\.com$/.test(url.hostname)) {
+    const path = url.pathname.match(/\/file\/d\/([^/]+)/);
+    const id = path ? path[1] : url.searchParams.get("id");
+    if (id) return "https://drive.google.com/file/d/" + id + "/preview";
   }
   return url.href;
 }

@@ -82,7 +82,7 @@ Shared functions in `site.js`:
 - `renderSections(data)` — fill every `data-sections` container.
 - `renderCards(data)` — fill every `data-cards` container.
 - `renderTables(data)` — fill every `data-table` table.
-- `videoSource(value)` — turn a YouTube watch link or embed link into an embed URL.
+- `videoSource(value)` — turn a YouTube watch link, a Google Drive file link, or an embed link into an embed URL.
 - `renderVideos(data)` — fill every `data-video` holder with a frame or a placeholder.
 - `renderContent(data)` — fill all text, links, images, lists, sections, cards, tables, videos, meta description, year, and the mobile menu.
 - `setupMenu()` — open and close the mobile menu.
@@ -151,7 +151,7 @@ All text for `projects/apparity/apparity.html` lives in `content.json` under `pr
 - Add or remove a conclusions group: edit `conclusions.groups`. Each group needs `heading` and can have `text` and `items`.
 - Add or remove a highlight or fix: edit `firstIteration.works` and `firstIteration.issues`.
 - Add or remove a source: edit `sources.items`.
-- Add the demo video: set `video.embed` to a YouTube link or embed URL, such as `https://www.youtube.com/embed/VIDEO_ID` or `https://youtu.be/VIDEO_ID`. The page shows `video.placeholder` until `embed` has a value.
+- Add a video: set `video.embed` to a YouTube link, a Google Drive file link, or an embed URL, such as `https://www.youtube.com/embed/VIDEO_ID`, `https://youtu.be/VIDEO_ID`, or `https://drive.google.com/file/d/FILE_ID/view`. The page shows `video.placeholder` until `embed` has a value.
 - Add a picture or document: put the file in `projects/apparity/`, then set its path from the site root in `content.json` (for example `./projects/apparity/report.pdf`). Use `data-image` and `data-alt` in HTML.
 - Change the cover picture on the home page: add the new file in `projects/apparity/`, then update the project `image` path in `projects.items`.
 - Add a new slide: copy a `<section class="deck-slide">` block in `apparity.html`, give it a new heading id, and add the text fields under `projectsDetail.apparity` in `content.json`.
