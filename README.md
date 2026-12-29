@@ -22,8 +22,8 @@ This section is the ruleset for every change to this project, by a person or an 
 | `site.css` | Shared CSS for every page: nav, mobile menu, buttons, footer, and the presentation deck layout. |
 | `site.js` | Shared script for every page: content loading, bindings, nav, mobile menu, footer, image loading, lists, sections, cards, tables, and videos. |
 | `projects/<slug>/` | One folder per project. Holds `<slug>.html` and the pictures and documents for that project (for example `projects/apparity/apparity.html`). Create it when you add a project. |
-| `images/` | Site-wide images used by `content.json` (for example the home photo). Create this folder when you add site images. |
-| `Sameel__Resume.pdf` | Resume file linked from `content.json`. |
+| `images/` | Site-wide images used by `content.json` (for example the home photo). Create this folder when you add whole site images. |
+| `Sameel__Resume.pdf` | Resume file. |
 | `favicon.ico`, `favicon.svg` | Site icons. |
 
 ### 3. Make content reusable in `content.json`
@@ -33,7 +33,7 @@ This section is the ruleset for every change to this project, by a person or an 
 - `{{path}}` uses dot paths, such as `{{name}}`, `{{links.resume.label}}`, `{{projects.items.0.title}}`.
 - A reference must point to text or a number. A circular reference is an error.
 - Use `links` for every URL and label pair, even if it appears in one place now. A new link needs one `{ "label": "...", "href": "..." }` entry under `links`, then `data-link="<key>"` in HTML.
-- Keep keys short, lower camelCase, and stable. Do not rename a key unless you update every reference to it.
+- Keep keys short, lower camelCase, and stable - letters and numbers only, no special characters. Do not rename a key unless you update every reference to it.
 - Write every path from the site root, such as `./projects/apparity/hero-mockup.jpg`. Do not write page-relative paths like `../../images/...` in `content.json`.
 - Project page content lives under `projectsDetail.<slug>` (for example `projectsDetail.apparity`). Shared labels for project pages live under `projectsDetail.labels`.
 - Reuse the project title and image from `projects.items` with `{{projects.items.<index>.title}}` and `{{projects.items.<index>.image}}` instead of typing them again.
@@ -103,7 +103,7 @@ Rules for the script:
 
 ### 6. Projects
 
-- Each project has its own folder `projects/<slug>/`. The folder holds the project page `<slug>.html` and every picture and document that project page uses.
+- Each project has its own folder `projects/<slug>/`. The folder holds the project page `<slug>.html` and every picture and document that only that project page uses.
 - Each project is one object in `projects.items` with `title`, `image`, `href`, and `color`.
   - `image`: `./projects/<slug>/<file>`, for example `./projects/apparity/apparity-cover.svg`.
   - `href`: `./projects/<slug>/<slug>.html`, for example `./projects/apparity/apparity.html`.
