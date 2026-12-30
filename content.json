@@ -125,12 +125,6 @@
         "image": "./projects/data-center/data-center-cover.jpg",
         "href": "./projects/data-center/data-center.html",
         "color": "#dce2eb"
-      },
-      {
-        "title": "Circuit Runners Robotics",
-        "image": "./projects/robotics/robotics-cover.jpg",
-        "href": "./projects/robotics/robotics.html",
-        "color": "#e8e3d4"
       }
     ]
   },
