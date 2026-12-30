@@ -5,7 +5,7 @@
   "photo": "./images/sameel-mistri.jpg",
   "nav": {
     "pages": ["home", "resume"],
-    "socials": ["linkedin", "github"]
+    "socials": ["linkedin", "linktree", "github"]
   },
   "links": {
     "home": {
@@ -19,6 +19,10 @@
     "linkedin": {
       "label": "LinkedIn",
       "href": "https://www.linkedin.com/in/sameelmistri"
+    },
+    "linktree": {
+      "label": "Linktree",
+      "href": "https://linktr.ee/sameelmistri"
     },
     "github": {
       "label": "GitHub",
