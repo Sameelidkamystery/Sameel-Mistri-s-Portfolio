@@ -183,6 +183,9 @@
       background: var(--project-color, #e3e7e2);
     }
 
+    a.project-image { cursor: pointer; }
+    a.project-image[aria-disabled="true"] { cursor: default; }
+
     .carousel-controls button {
       position: absolute;
       top: calc(var(--tile-width) * .3125);
@@ -353,14 +356,25 @@
       }
       const copies = projectCount > 1 ? 3 : 1;
 
+      function setProjectHref(anchor, href, label) {
+        anchor.setAttribute("aria-label", label);
+        if (href) {
+          anchor.href = href;
+          external(anchor);
+        } else {
+          anchor.setAttribute("aria-disabled", "true");
+        }
+      }
+
       function createProjectCard(project, isClone, projectIndex) {
         const card = document.createElement("article");
         card.className = "project-card";
         card.dataset.projectIndex = projectIndex;
         if (project.color) card.style.setProperty("--project-color", project.color);
 
-        const imageArea = document.createElement("div");
+        const imageArea = document.createElement("a");
         imageArea.className = "project-image";
+        setProjectHref(imageArea, project.href, learnMore + " about " + project.title);
 
         const image = document.createElement("img");
         image.alt = "";
@@ -377,17 +391,12 @@
         const link = document.createElement("a");
         link.className = "project-link";
         link.textContent = learnMore + " ↗";
-        link.setAttribute("aria-label", learnMore + " about " + project.title);
-        if (project.href) {
-          link.href = project.href;
-          external(link);
-        } else {
-          link.setAttribute("aria-disabled", "true");
-        }
+        setProjectHref(link, project.href, learnMore + " about " + project.title);
 
         // Clones are visual only: do not repeat them in the keyboard tab order.
         if (isClone) {
           card.setAttribute("aria-hidden", "true");
+          imageArea.tabIndex = -1;
           link.tabIndex = -1;
         }
 
