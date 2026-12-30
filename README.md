@@ -170,3 +170,18 @@ All text for `projects/apparity/apparity.html` lives in `content.json` under `pr
 4. Copy `projectsDetail.apparity` to `projectsDetail.<slug>`. Set `pageTitle` to `"{{projects.items.<index>.title}} — {{name}}"` and `description` to new text. Edit the rest of the content. Keep the shared labels under `projectsDetail.labels`.
 5. Add any new links under `links`, then use them with `data-link` in HTML.
 6. Open the page with a local web server. Check that no `load-error` message shows.
+
+### Data Center
+All text for `projects/data-center/data-center.html` lives in `content.json` under `projectsDetail.dataCenter`. Each PDF header 1 is a `<section class="deck-slide">`: Purpose, Gathering and Manipulating the Data, Creating Insights, Creating Visuals, and Additional Sources. Each section reads its own color from `sections.<key>.color` through `setupSectionColors(content)` in the page.
+
+- Change the title or purpose: edit `hero` or `sections.purpose.text`.
+- Change a header 1 heading or color: edit `heading` or `color` in `sections.<key>`.
+- Open or close a section: each colored header bar is a `section-toggle` button inside its `h2`; `setupSections()` flips the button's `aria-expanded` value and the body's `hidden` attribute. The five content sections start collapsed in the HTML; to start one open, set its button to `aria-expanded="true"` and remove `hidden` from its `.deck-body`. The title slide has no toggle.
+- Change a column: each PDF header 2 is one column of the horizontal accordion under `sections.<key>.tabs.<tabKey>`. The short `tab` value is the label on the column (vertical on wide screens, horizontal in the stacked rows); `heading` is the title at the top of the open panel. The open column is the one whose trigger has `aria-expanded="true"`; the script keeps that and the panel's `hidden` attribute in sync.
+  - Data columns (`source1` to `source5`): `code`, `explanation` (list), and `output`.
+  - Insight columns (`insight1` to `insight5`): `code`, `results` (text, `items` lists, and table objects with `columns` and `rows`), and `description` (list of paragraphs).
+  - Visual columns (`visual1` to `visual3`, `extraVisual1`, `extraVisual2`): `code`, `image`, `imageAlt`, and `description` (list of paragraphs).
+- Add or remove a column: add or remove the object under `tabs` (the key name stays `tabs`), then add or remove one `<div class="acc-item">` block in `data-center.html`. `setupAccordions()` handles click and the arrow, Home, and End keys; the first column is open by default. On screens 1000 px wide or less, the accordion stacks into rows.
+- Change a link: edit the entry under `links`. The five data sources used in code blocks are `eiaSeds`, `eiaRetail`, `eiaState`, `epriDashboard`, and `ercotLoad`; code blocks use `{{links.<key>.href}}`. The nine Additional Sources links are `crusoeAbilene`, `openaiStargate`, `tigerweb`, `arcgisErcot`, `fractrackerData`, `matplotlibApi`, `w3Ast`, `w3Zlib`, and `pythonDatetime`; each one is an `<a data-link="<key>">` item in the Additional Sources list in `data-center.html`. Add or remove a source by adding or removing its `links` entry and its list item there.
+- Change the cover picture on the home page: replace `projects/data-center/data-center-cover.jpg` (an edited crop of `visual1.png`) or update `projects.items.2.image`.
+- No change to `site.css` or `site.js` is needed for new content.

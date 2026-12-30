@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Base path: every relative URL starts at the site root. -->
+  <base href="../../">
+  <meta name="description" content="" data-text="projectsDetail.dataCenter.description">
+  <title data-text="projectsDetail.dataCenter.pageTitle"></title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="site.css">
+
+  <style>
+    /* Section color: setupSectionColors sets --section-color from content.json. */
+    .deck-slide[data-color] {
+      --deck-bar: var(--section-color, var(--ink));
+      --deck-accent: var(--section-color, var(--gold));
+      --deck-accent-fill: var(--section-color, var(--ink));
+    }
+
+    .deck-hero-figure { background: #fff; }
+
+    .purpose-text {
+      max-width: 78ch;
+      font-size: clamp(18px, 1.9vw, 22px);
+      line-height: 1.6;
+    }
+
+    .deck-credit .deck-credit-lang {
+      margin-top: 4px;
+      padding: 4px 14px;
+      border: 1px solid var(--deck-accent);
+      border-radius: 100px;
+      color: var(--deck-accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    /* Collapsible sections: each section bar is a toggle for the body below it. */
+    .deck-bar:has(.section-toggle) { padding: 0; }
+
+    .section-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 1.6vw, 18px);
+      width: 100%;
+      padding: clamp(18px, 2.8vw, 30px) clamp(18px, 3vw, 40px);
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-align: inherit;
+      cursor: pointer;
+      transition: padding .25s ease, background .2s;
+    }
+
+    .section-toggle[aria-expanded="false"] { padding-block: clamp(13px, 1.9vw, 21px); }
+    .section-toggle:hover { background: rgba(0, 0, 0, .07); }
+    .section-toggle:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+
+    .section-toggle-icon {
+      position: relative;
+      flex: none;
+      width: clamp(28px, 2.8vw, 34px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .2);
+      transition: background .2s;
+    }
+
+    .section-toggle-icon::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 9px;
+      height: 9px;
+      border-right: 2.5px solid currentColor;
+      border-bottom: 2.5px solid currentColor;
+      transform: translate(-50%, -70%) rotate(45deg);
+      transition: transform .3s ease;
+    }
+
+    .section-toggle[aria-expanded="true"] .section-toggle-icon::before {
+      transform: translate(-50%, -30%) rotate(-135deg);
+    }
+
+    .section-toggle:hover .section-toggle-icon,
+    .section-toggle:focus-visible .section-toggle-icon { background: rgba(255, 255, 255, .32); }
+
+    .deck-slide:has(.section-toggle) { transition: margin-bottom .25s ease; }
+    .deck-slide:has(.section-toggle[aria-expanded="false"]) { margin-bottom: clamp(12px, 1.6vw, 18px); }
+
+    /* Horizontal accordion: one column per header 2 subsection. The open column widens. */
+    .accordion {
+      --acc-strip: 62px;
+      display: flex;
+      align-items: stretch;
+      min-height: 420px;
+      overflow: hidden;
+      border: 1px solid var(--deck-line);
+      border-radius: 12px;
+      background: #fff;
+      counter-reset: acc;
+    }
+
+    .acc-item {
+      display: flex;
+      flex: 0.0001 1 0%;
+      min-width: var(--acc-strip);
+      border-left: 1px solid var(--deck-line);
+      transition: flex-grow .5s cubic-bezier(.22, .61, .36, 1);
+      counter-increment: acc;
+    }
+
+    .acc-item:first-child { border-left: 0; }
+    .acc-item:has(.acc-trigger[aria-expanded="true"]) { flex-grow: 1; }
+
+    .acc-heading { display: flex; flex: none; margin: 0; }
+
+    .acc-trigger {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      width: var(--acc-strip);
+      padding: 20px 0 18px;
+      border: 0;
+      background: var(--deck-tint);
+      background: color-mix(in srgb, var(--deck-accent) 9%, #fff);
+      color: var(--deck-accent);
+      font: inherit;
+      cursor: pointer;
+      transition: background .25s, color .25s;
+    }
+
+    .acc-trigger:hover {
+      background: var(--deck-row);
+      background: color-mix(in srgb, var(--deck-accent) 16%, #fff);
+    }
+
+    .acc-trigger[aria-expanded="true"] { background: var(--deck-accent); color: #fff; }
+    .acc-trigger:focus-visible { outline: 2px solid var(--deck-accent); outline-offset: -4px; }
+    .acc-trigger[aria-expanded="true"]:focus-visible { outline-color: #fff; }
+
+    .acc-index {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      opacity: .7;
+    }
+    .acc-index::before { content: counter(acc, decimal-leading-zero); }
+
+    .acc-label {
+      writing-mode: vertical-rl;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+
+    .acc-icon { position: relative; flex: none; width: 11px; height: 11px; }
+    .acc-icon::before,
+    .acc-icon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform .3s;
+    }
+    .acc-icon::before { width: 11px; height: 2px; }
+    .acc-icon::after { width: 2px; height: 11px; }
+    .acc-trigger[aria-expanded="true"] .acc-icon::after { transform: scaleY(0); }
+
+    .acc-panel {
+      flex: 1 1 0;
+      display: grid;
+      gap: clamp(16px, 2vw, 22px);
+      align-content: start;
+      min-width: 0;
+      padding: clamp(20px, 2.4vw, 32px);
+      background: #fff;
+      color: var(--deck-text);
+      animation: acc-panel-in .35s ease both;
+    }
+
+    @keyframes acc-panel-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .acc-title {
+      margin: 0;
+      color: var(--deck-accent);
+      font-size: clamp(21px, 2.2vw, 27px);
+      line-height: 1.2;
+      letter-spacing: -.02em;
+    }
+
+    .acc-block { display: grid; gap: 10px; min-width: 0; }
+
+    .part-label {
+      margin: 0;
+      color: var(--deck-accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .source-link {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .source-link .meta-label { color: var(--deck-accent); font-weight: 800; }
+
+    .source-link a {
+      color: var(--ink);
+      font-weight: 600;
+      overflow-wrap: anywhere;
+      text-decoration-color: var(--deck-accent);
+      text-underline-offset: 3px;
+    }
+
+    .source-link a:hover { color: var(--deck-accent); }
+
+    .code-box {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--deck-line);
+      border-radius: 10px;
+      background: var(--deck-tint);
+    }
+
+    .code-box summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      color: var(--deck-accent);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+
+    .code-box summary::-webkit-details-marker { display: none; }
+
+    .code-box summary::before {
+      content: "";
+      flex: none;
+      border: 5px solid transparent;
+      border-right: 0;
+      border-left: 8px solid currentColor;
+      transition: transform .2s;
+    }
+
+    .code-box[open] summary::before { transform: rotate(90deg); }
+    .code-box summary:hover { background: #fff; }
+
+    .code-box .code-lang {
+      margin-left: auto;
+      padding: 2px 10px;
+      border: 1px solid var(--deck-line);
+      border-radius: 100px;
+      background: #fff;
+      color: var(--deck-muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .code-box pre,
+    .output-box {
+      margin: 0;
+      padding: 16px 18px;
+      border-top: 1px solid var(--deck-line);
+      background: #fff;
+      color: var(--deck-text);
+      font-family: Consolas, "Liberation Mono", Menlo, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      tab-size: 4;
+      overflow: auto;
+      max-height: 460px;
+      overscroll-behavior: contain;
+    }
+
+    .output-box {
+      max-height: 420px;
+      border: 1px solid var(--deck-line);
+      border-radius: 10px;
+      background: var(--deck-row);
+    }
+
+    .code-box pre code,
+    .output-box code { font: inherit; white-space: pre; }
+
+    .acc-block p {
+      margin: 0;
+      max-width: 92ch;
+      color: var(--deck-lead);
+      font-size: 15.5px;
+      line-height: 1.6;
+    }
+
+    .acc-block .deck-note { color: var(--deck-muted); font-size: 14px; }
+
+    .acc-panel .deck-table-wrap { border: 1px solid var(--deck-line); }
+    .acc-panel .deck-table th { background: var(--deck-accent); }
+    .acc-panel .deck-table { min-width: 480px; }
+
+    .acc-panel .deck-shot {
+      justify-self: center;
+      max-width: 100%;
+      border: 1px solid var(--deck-line);
+      box-shadow: none;
+      background: #fff;
+    }
+
+    .acc-panel .deck-shot img { width: auto; max-width: 100%; height: auto; margin: 0 auto; }
+
+    .deck-sources {
+      padding: clamp(20px, 2.6vw, 30px) clamp(20px, 2.8vw, 34px) clamp(20px, 2.6vw, 30px) clamp(40px, 4.4vw, 54px);
+      border-left: 6px solid var(--deck-accent);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .deck-sources li { padding-left: 26px; font-size: 16px; }
+    .deck-sources li::before { left: 3px; top: .55em; width: 8px; height: 8px; }
+
+    .deck-sources a {
+      color: var(--deck-text);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: var(--deck-accent);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+      transition: color .2s;
+    }
+
+    .deck-sources a::after {
+      content: " ↗";
+      color: var(--deck-accent);
+      font-size: .85em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .deck-sources a:hover { color: var(--deck-accent); }
+    .deck-sources a:focus-visible { outline: 2px solid var(--deck-accent); outline-offset: 3px; border-radius: 3px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .section-toggle, .section-toggle-icon, .section-toggle-icon::before,
+      .deck-slide:has(.section-toggle) { transition: none; }
+      .acc-item, .acc-trigger, .acc-icon::before, .acc-icon::after { transition: none; }
+      .acc-panel { animation: none; }
+    }
+
+    /* Narrow screens: the accordion stacks into rows with a horizontal label. */
+    @media (max-width: 1000px) {
+      .accordion { flex-direction: column; min-height: 0; }
+      .acc-item {
+        flex: none;
+        flex-direction: column;
+        min-width: 0;
+        border-left: 0;
+        border-top: 1px solid var(--deck-line);
+        transition: none;
+      }
+      .acc-item:has(.acc-trigger[aria-expanded="true"]) { flex-grow: 0; }
+      .acc-item:first-child { border-top: 0; }
+      .acc-heading { width: 100%; }
+      .acc-trigger {
+        flex-direction: row;
+        gap: 12px;
+        width: 100%;
+        min-height: 54px;
+        padding: 12px 16px;
+        text-align: left;
+      }
+      .acc-label { flex: 1; writing-mode: horizontal-tb; white-space: normal; }
+      .acc-icon { margin-left: auto; }
+      .acc-panel { padding: 16px 16px 20px; border-top: 1px solid var(--deck-line); animation: none; }
+    }
+
+    @media (max-width: 720px) {
+      .acc-title { font-size: clamp(19px, 5.4vw, 24px); }
+      .code-box pre, .output-box { max-height: 380px; padding: 12px; font-size: 12px; }
+    }
+  </style>
+</head>
+
+<body id="data-center" class="deck-page">
+  <!--
+    PROJECT PAGE: Data Center Electricity Analysis (CS 2316)
+    All text for this page lives in content.json under projectsDetail.dataCenter.
+    Shared CSS is in site.css. Shared script, nav, and footer are in site.js.
+
+      Change section text:    edit projectsDetail.dataCenter.sections.<key> in content.json.
+      Change an accordion item: edit projectsDetail.dataCenter.sections.<key>.tabs.<tabKey>.
+      Change a section color: edit sections.<key>.color in content.json.
+      Add a picture:          put the file in projects/data-center/ and use
+                              ./projects/data-center/<file> in content.json.
+      Change the cover tile:  projects/data-center/data-center-cover.jpg (projects.items.2.image).
+
+    Each header 1 section bar folds its body (setupSections). Each section
+    with header 2 subsections holds a horizontal accordion: one column per
+    subsection, with the short name on the column.
+    Page-only behavior: setupSectionColors, setupSections and setupAccordions
+    at the end of this file.
+  -->
+  <main class="deck-main">
+    <div class="deck-top">
+      <a data-link="backToProjects" class="back-link"></a>
+      <span class="deck-project" data-text="projects.items.2.title"></span>
+    </div>
+
+    <!-- TITLE -->
+    <section class="deck-slide deck-slide--dark" aria-labelledby="title-heading">
+      <header class="deck-bar">
+        <h1 id="title-heading" data-text="projectsDetail.dataCenter.hero.title"></h1>
+      </header>
+      <div class="deck-body deck-hero-body">
+        <figure class="deck-hero-figure">
+          <img data-image="projectsDetail.dataCenter.hero.image" data-alt="projectsDetail.dataCenter.hero.imageAlt" alt="">
+        </figure>
+        <div class="deck-card deck-card--stripe deck-credit">
+          <p class="deck-tagline" data-text="projectsDetail.dataCenter.hero.subtitle"></p>
+          <p class="deck-credit-name" data-text="projectsDetail.dataCenter.hero.by"></p>
+          <p data-text="projectsDetail.dataCenter.hero.school"></p>
+          <p class="deck-credit-lang" data-text="projectsDetail.dataCenter.hero.language"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PURPOSE -->
+    <section class="deck-slide" data-color="projectsDetail.dataCenter.sections.purpose.color" aria-labelledby="purpose-heading">
+      <header class="deck-bar">
+        <h2 id="purpose-heading">
+          <button class="section-toggle" type="button" aria-expanded="false" aria-controls="purpose-body">
+            <span data-text="projectsDetail.dataCenter.sections.purpose.heading"></span>
+            <span class="section-toggle-icon" aria-hidden="true"></span>
+          </button>
+        </h2>
+      </header>
+      <div class="deck-body" id="purpose-body" hidden>
+        <p class="deck-lead purpose-text" data-text="projectsDetail.dataCenter.sections.purpose.text"></p>
+      </div>
+    </section>
+
+  <!-- GATHERING AND MANIPULATING THE DATA: horizontal accordion for Source 1-5 -->
+  <section class="deck-slide" data-color="projectsDetail.dataCenter.sections.data.color" aria-labelledby="data-heading">
+    <header class="deck-bar">
+      <h2 id="data-heading">
+        <button class="section-toggle" type="button" aria-expanded="false" aria-controls="data-body">
+          <span data-text="projectsDetail.dataCenter.sections.data.heading"></span>
+          <span class="section-toggle-icon" aria-hidden="true"></span>
+        </button>
+      </h2>
+    </header>
+    <div class="deck-body" id="data-body" hidden>
+      <div class="accordion" data-accordion>
+      <div class="acc-item">
+        <h3 class="acc-heading">
+          <button class="acc-trigger" type="button" id="source1-trigger" aria-controls="source1-panel" aria-expanded="true">
+            <span class="acc-index" aria-hidden="true"></span>
+            <span class="acc-label" data-text="projectsDetail.dataCenter.sections.data.tabs.source1.tab"></span>
+            <span class="acc-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <article class="acc-panel" id="source1-panel" role="region" aria-labelledby="source1-trigger">
+              <h4 class="acc-title" data-text="projectsDetail.dataCenter.sections.data.tabs.source1.heading"></h4>
+              <p class="source-link">
+                <span class="meta-label" data-text="projectsDetail.dataCenter.labels.link"></span>
+                <a data-link="eiaSeds"></a>
+              </p>
+              <details class="code-box">
+                    <summary>
+                      <span data-text="projectsDetail.dataCenter.labels.code"></span>
+                      <span class="code-lang" data-text="projectsDetail.dataCenter.labels.language"></span>
+                    </summary>
+                    <pre><code data-text="projectsDetail.dataCenter.sections.data.tabs.source1.code"></code></pre>
+                  </details>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.explanation"></h4>
+                <ul class="deck-dot-list" data-list="projectsDetail.dataCenter.sections.data.tabs.source1.explanation"></ul>
+              </div>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.output"></h4>
+                <pre class="output-box"><code data-text="projectsDetail.dataCenter.sections.data.tabs.source1.output"></code></pre>
+              </div>
+            </article>
+      </div>
+      <div class="acc-item">
+        <h3 class="acc-heading">
+          <button class="acc-trigger" type="button" id="source2-trigger" aria-controls="source2-panel" aria-expanded="false">
+            <span class="acc-index" aria-hidden="true"></span>
+            <span class="acc-label" data-text="projectsDetail.dataCenter.sections.data.tabs.source2.tab"></span>
+            <span class="acc-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <article class="acc-panel" id="source2-panel" role="region" aria-labelledby="source2-trigger" hidden>
+              <h4 class="acc-title" data-text="projectsDetail.dataCenter.sections.data.tabs.source2.heading"></h4>
+              <p class="source-link">
+                <span class="meta-label" data-text="projectsDetail.dataCenter.labels.link"></span>
+                <a data-link="eiaRetail"></a>
+              </p>
+              <details class="code-box">
+                    <summary>
+                      <span data-text="projectsDetail.dataCenter.labels.code"></span>
+                      <span class="code-lang" data-text="projectsDetail.dataCenter.labels.language"></span>
+                    </summary>
+                    <pre><code data-text="projectsDetail.dataCenter.sections.data.tabs.source2.code"></code></pre>
+                  </details>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.explanation"></h4>
+                <ul class="deck-dot-list" data-list="projectsDetail.dataCenter.sections.data.tabs.source2.explanation"></ul>
+              </div>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.output"></h4>
+                <pre class="output-box"><code data-text="projectsDetail.dataCenter.sections.data.tabs.source2.output"></code></pre>
+              </div>
+            </article>
+      </div>
+      <div class="acc-item">
+        <h3 class="acc-heading">
+          <button class="acc-trigger" type="button" id="source3-trigger" aria-controls="source3-panel" aria-expanded="false">
+            <span class="acc-index" aria-hidden="true"></span>
+            <span class="acc-label" data-text="projectsDetail.dataCenter.sections.data.tabs.source3.tab"></span>
+            <span class="acc-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <article class="acc-panel" id="source3-panel" role="region" aria-labelledby="source3-trigger" hidden>
+              <h4 class="acc-title" data-text="projectsDetail.dataCenter.sections.data.tabs.source3.heading"></h4>
+              <p class="source-link">
+                <span class="meta-label" data-text="projectsDetail.dataCenter.labels.link"></span>
+                <a data-link="eiaState"></a>
+              </p>
+              <details class="code-box">
+                    <summary>
+                      <span data-text="projectsDetail.dataCenter.labels.code"></span>
+                      <span class="code-lang" data-text="projectsDetail.dataCenter.labels.language"></span>
+                    </summary>
+                    <pre><code data-text="projectsDetail.dataCenter.sections.data.tabs.source3.code"></code></pre>
+                  </details>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.explanation"></h4>
+                <ul class="deck-dot-list" data-list="projectsDetail.dataCenter.sections.data.tabs.source3.explanation"></ul>
+              </div>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.output"></h4>
+                <pre class="output-box"><code data-text="projectsDetail.dataCenter.sections.data.tabs.source3.output"></code></pre>
+              </div>
+            </article>
+      </div>
+      <div class="acc-item">
+        <h3 class="acc-heading">
+          <button class="acc-trigger" type="button" id="source4-trigger" aria-controls="source4-panel" aria-expanded="false">
+            <span class="acc-index" aria-hidden="true"></span>
+            <span class="acc-label" data-text="projectsDetail.dataCenter.sections.data.tabs.source4.tab"></span>
+            <span class="acc-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <article class="acc-panel" id="source4-panel" role="region" aria-labelledby="source4-trigger" hidden>
+              <h4 class="acc-title" data-text="projectsDetail.dataCenter.sections.data.tabs.source4.heading"></h4>
+              <p class="source-link">
+                <span class="meta-label" data-text="projectsDetail.dataCenter.labels.link"></span>
+                <a data-link="epriDashboard"></a>
+              </p>
+              <details class="code-box">
+                    <summary>
+                      <span data-text="projectsDetail.dataCenter.labels.code"></span>
+                      <span class="code-lang" data-text="projectsDetail.dataCenter.labels.language"></span>
+                    </summary>
+                    <pre><code data-text="projectsDetail.dataCenter.sections.data.tabs.source4.code"></code></pre>
+                  </details>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.explanation"></h4>
+                <ul class="deck-dot-list" data-list="projectsDetail.dataCenter.sections.data.tabs.source4.explanation"></ul>
+              </div>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.output"></h4>
+                <pre class="output-box"><code data-text="projectsDetail.dataCenter.sections.data.tabs.source4.output"></code></pre>
+              </div>
+            </article>
+      </div>
+      <div class="acc-item">
+        <h3 class="acc-heading">
+          <button class="acc-trigger" type="button" id="source5-trigger" aria-controls="source5-panel" aria-expanded="false">
+            <span class="acc-index" aria-hidden="true"></span>
+            <span class="acc-label" data-text="projectsDetail.dataCenter.sections.data.tabs.source5.tab"></span>
+            <span class="acc-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <article class="acc-panel" id="source5-panel" role="region" aria-labelledby="source5-trigger" hidden>
+              <h4 class="acc-title" data-text="projectsDetail.dataCenter.sections.data.tabs.source5.heading"></h4>
+              <p class="source-link">
+                <span class="meta-label" data-text="projectsDetail.dataCenter.labels.link"></span>
+                <a data-link="ercotLoad"></a>
+              </p>
+              <details class="code-box">
+                    <summary>
+                      <span data-text="projectsDetail.dataCenter.labels.code"></span>
+                      <span class="code-lang" data-text="projectsDetail.dataCenter.labels.language"></span>
+                    </summary>
+                    <pre><code data-text="projectsDetail.dataCenter.sections.data.tabs.source5.code"></code></pre>
+                  </details>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.explanation"></h4>
+                <ul class="deck-dot-list" data-list="projectsDetail.dataCenter.sections.data.tabs.source5.explanation"></ul>
+              </div>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.output"></h4>
+                <pre class="output-box"><code data-text="projectsDetail.dataCenter.sections.data.tabs.source5.output"></code></pre>
+              </div>
+            </article>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATING INSIGHTS: horizontal accordion for Insight 1-5 -->
+  <section class="deck-slide" data-color="projectsDetail.dataCenter.sections.insights.color" aria-labelledby="insights-heading">
+    <header class="deck-bar">
+      <h2 id="insights-heading">
+        <button class="section-toggle" type="button" aria-expanded="false" aria-controls="insights-body">
+          <span data-text="projectsDetail.dataCenter.sections.insights.heading"></span>
+          <span class="section-toggle-icon" aria-hidden="true"></span>
+        </button>
+      </h2>
+    </header>
+    <div class="deck-body" id="insights-body" hidden>
+      <div class="accordion" data-accordion>
+      <div class="acc-item">
+        <h3 class="acc-heading">
+          <button class="acc-trigger" type="button" id="insight1-trigger" aria-controls="insight1-panel" aria-expanded="true">
+            <span class="acc-index" aria-hidden="true"></span>
+            <span class="acc-label" data-text="projectsDetail.dataCenter.sections.insights.tabs.insight1.tab"></span>
+            <span class="acc-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <article class="acc-panel" id="insight1-panel" role="region" aria-labelledby="insight1-trigger">
+              <h4 class="acc-title" data-text="projectsDetail.dataCenter.sections.insights.tabs.insight1.heading"></h4>
+              <details class="code-box">
+                    <summary>
+                      <span data-text="projectsDetail.dataCenter.labels.code"></span>
+                      <span class="code-lang" data-text="projectsDetail.dataCenter.labels.language"></span>
+                    </summary>
+                    <pre><code data-text="projectsDetail.dataCenter.sections.insights.tabs.insight1.code"></code></pre>
+                  </details>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.results"></h4>
+                <div class="deck-table-wrap">
+                  <table class="deck-table deck-table--checks" data-table="projectsDetail.dataCenter.sections.insights.tabs.insight1.results.table"></table>
+                </div>
+                <ul class="deck-dot-list" data-list="projectsDetail.dataCenter.sections.insights.tabs.insight1.results.items"></ul>
+              </div>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.description"></h4>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight1.description.0"></p>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight1.description.1"></p>
+              </div>
+            </article>
+      </div>
+      <div class="acc-item">
+        <h3 class="acc-heading">
+          <button class="acc-trigger" type="button" id="insight2-trigger" aria-controls="insight2-panel" aria-expanded="false">
+            <span class="acc-index" aria-hidden="true"></span>
+            <span class="acc-label" data-text="projectsDetail.dataCenter.sections.insights.tabs.insight2.tab"></span>
+            <span class="acc-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <article class="acc-panel" id="insight2-panel" role="region" aria-labelledby="insight2-trigger" hidden>
+              <h4 class="acc-title" data-text="projectsDetail.dataCenter.sections.insights.tabs.insight2.heading"></h4>
+              <details class="code-box">
+                    <summary>
+                      <span data-text="projectsDetail.dataCenter.labels.code"></span>
+                      <span class="code-lang" data-text="projectsDetail.dataCenter.labels.language"></span>
+                    </summary>
+                    <pre><code data-text="projectsDetail.dataCenter.sections.insights.tabs.insight2.code"></code></pre>
+                  </details>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.results"></h4>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight2.results.text"></p>
+                <ul class="deck-dot-list" data-list="projectsDetail.dataCenter.sections.insights.tabs.insight2.results.items"></ul>
+              </div>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.description"></h4>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight2.description.0"></p>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight2.description.1"></p>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight2.description.2"></p>
+                <p class="deck-note" data-text="projectsDetail.dataCenter.sections.insights.tabs.insight2.note"></p>
+              </div>
+            </article>
+      </div>
+      <div class="acc-item">
+        <h3 class="acc-heading">
+          <button class="acc-trigger" type="button" id="insight3-trigger" aria-controls="insight3-panel" aria-expanded="false">
+            <span class="acc-index" aria-hidden="true"></span>
+            <span class="acc-label" data-text="projectsDetail.dataCenter.sections.insights.tabs.insight3.tab"></span>
+            <span class="acc-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <article class="acc-panel" id="insight3-panel" role="region" aria-labelledby="insight3-trigger" hidden>
+              <h4 class="acc-title" data-text="projectsDetail.dataCenter.sections.insights.tabs.insight3.heading"></h4>
+              <details class="code-box">
+                    <summary>
+                      <span data-text="projectsDetail.dataCenter.labels.code"></span>
+                      <span class="code-lang" data-text="projectsDetail.dataCenter.labels.language"></span>
+                    </summary>
+                    <pre><code data-text="projectsDetail.dataCenter.sections.insights.tabs.insight3.code"></code></pre>
+                  </details>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.results"></h4>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight3.results.text"></p>
+                <ul class="deck-chip-list" data-list="projectsDetail.dataCenter.sections.insights.tabs.insight3.results.items"></ul>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight3.results.text2"></p>
+                <div class="deck-table-wrap">
+                  <table class="deck-table deck-table--checks" data-table="projectsDetail.dataCenter.sections.insights.tabs.insight3.results.table"></table>
+                </div>
+                <ul class="deck-dot-list" data-list="projectsDetail.dataCenter.sections.insights.tabs.insight3.results.items2"></ul>
+              </div>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.description"></h4>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight3.description.0"></p>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight3.description.1"></p>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight3.description.2"></p>
+              </div>
+            </article>
+      </div>
+      <div class="acc-item">
+        <h3 class="acc-heading">
+          <button class="acc-trigger" type="button" id="insight4-trigger" aria-controls="insight4-panel" aria-expanded="false">
+            <span class="acc-index" aria-hidden="true"></span>
+            <span class="acc-label" data-text="projectsDetail.dataCenter.sections.insights.tabs.insight4.tab"></span>
+            <span class="acc-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <article class="acc-panel" id="insight4-panel" role="region" aria-labelledby="insight4-trigger" hidden>
+              <h4 class="acc-title" data-text="projectsDetail.dataCenter.sections.insights.tabs.insight4.heading"></h4>
+              <details class="code-box">
+                    <summary>
+                      <span data-text="projectsDetail.dataCenter.labels.code"></span>
+                      <span class="code-lang" data-text="projectsDetail.dataCenter.labels.language"></span>
+                    </summary>
+                    <pre><code data-text="projectsDetail.dataCenter.sections.insights.tabs.insight4.code"></code></pre>
+                  </details>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.results"></h4>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight4.results.text"></p>
+                <div class="deck-table-wrap">
+                  <table class="deck-table deck-table--checks" data-table="projectsDetail.dataCenter.sections.insights.tabs.insight4.results.table"></table>
+                </div>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight4.results.text2"></p>
+                <div class="deck-table-wrap">
+                  <table class="deck-table deck-table--checks" data-table="projectsDetail.dataCenter.sections.insights.tabs.insight4.results.variables"></table>
+                </div>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight4.results.text3"></p>
+              </div>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.description"></h4>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight4.description.0"></p>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight4.description.1"></p>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight4.description.2"></p>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight4.description.3"></p>
+                <p class="deck-note" data-text="projectsDetail.dataCenter.sections.insights.tabs.insight4.note"></p>
+              </div>
+            </article>
+      </div>
+      <div class="acc-item">
+        <h3 class="acc-heading">
+          <button class="acc-trigger" type="button" id="insight5-trigger" aria-controls="insight5-panel" aria-expanded="false">
+            <span class="acc-index" aria-hidden="true"></span>
+            <span class="acc-label" data-text="projectsDetail.dataCenter.sections.insights.tabs.insight5.tab"></span>
+            <span class="acc-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <article class="acc-panel" id="insight5-panel" role="region" aria-labelledby="insight5-trigger" hidden>
+              <h4 class="acc-title" data-text="projectsDetail.dataCenter.sections.insights.tabs.insight5.heading"></h4>
+              <details class="code-box">
+                    <summary>
+                      <span data-text="projectsDetail.dataCenter.labels.code"></span>
+                      <span class="code-lang" data-text="projectsDetail.dataCenter.labels.language"></span>
+                    </summary>
+                    <pre><code data-text="projectsDetail.dataCenter.sections.insights.tabs.insight5.code"></code></pre>
+                  </details>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.results"></h4>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight5.results.text"></p>
+                <ul class="deck-dot-list" data-list="projectsDetail.dataCenter.sections.insights.tabs.insight5.results.items"></ul>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight5.results.notes.0"></p>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight5.results.notes.1"></p>
+              </div>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.description"></h4>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight5.description.0"></p>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight5.description.1"></p>
+                <p data-text="projectsDetail.dataCenter.sections.insights.tabs.insight5.description.2"></p>
+              </div>
+            </article>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATING VISUALS: horizontal accordion for Visual 1-3 and Extra Visual 1-2 -->
+  <section class="deck-slide" data-color="projectsDetail.dataCenter.sections.visuals.color" aria-labelledby="visuals-heading">
+    <header class="deck-bar">
+      <h2 id="visuals-heading">
+        <button class="section-toggle" type="button" aria-expanded="false" aria-controls="visuals-body">
+          <span data-text="projectsDetail.dataCenter.sections.visuals.heading"></span>
+          <span class="section-toggle-icon" aria-hidden="true"></span>
+        </button>
+      </h2>
+    </header>
+    <div class="deck-body" id="visuals-body" hidden>
+      <div class="accordion" data-accordion>
+      <div class="acc-item">
+        <h3 class="acc-heading">
+          <button class="acc-trigger" type="button" id="visual1-trigger" aria-controls="visual1-panel" aria-expanded="true">
+            <span class="acc-index" aria-hidden="true"></span>
+            <span class="acc-label" data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual1.tab"></span>
+            <span class="acc-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <article class="acc-panel" id="visual1-panel" role="region" aria-labelledby="visual1-trigger">
+              <h4 class="acc-title" data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual1.heading"></h4>
+              <details class="code-box">
+                    <summary>
+                      <span data-text="projectsDetail.dataCenter.labels.code"></span>
+                      <span class="code-lang" data-text="projectsDetail.dataCenter.labels.language"></span>
+                    </summary>
+                    <pre><code data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual1.code"></code></pre>
+                  </details>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.visual"></h4>
+                <figure class="deck-shot">
+                  <img data-image="projectsDetail.dataCenter.sections.visuals.tabs.visual1.image" data-alt="projectsDetail.dataCenter.sections.visuals.tabs.visual1.imageAlt" alt="" loading="lazy">
+                </figure>
+              </div>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.description"></h4>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual1.description.0"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual1.description.1"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual1.description.2"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual1.description.3"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual1.description.4"></p>
+              </div>
+            </article>
+      </div>
+      <div class="acc-item">
+        <h3 class="acc-heading">
+          <button class="acc-trigger" type="button" id="visual2-trigger" aria-controls="visual2-panel" aria-expanded="false">
+            <span class="acc-index" aria-hidden="true"></span>
+            <span class="acc-label" data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual2.tab"></span>
+            <span class="acc-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <article class="acc-panel" id="visual2-panel" role="region" aria-labelledby="visual2-trigger" hidden>
+              <h4 class="acc-title" data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual2.heading"></h4>
+              <details class="code-box">
+                    <summary>
+                      <span data-text="projectsDetail.dataCenter.labels.code"></span>
+                      <span class="code-lang" data-text="projectsDetail.dataCenter.labels.language"></span>
+                    </summary>
+                    <pre><code data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual2.code"></code></pre>
+                  </details>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.visual"></h4>
+                <figure class="deck-shot">
+                  <img data-image="projectsDetail.dataCenter.sections.visuals.tabs.visual2.image" data-alt="projectsDetail.dataCenter.sections.visuals.tabs.visual2.imageAlt" alt="" loading="lazy">
+                </figure>
+              </div>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.description"></h4>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual2.description.0"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual2.description.1"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual2.description.2"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual2.description.3"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual2.description.4"></p>
+              </div>
+            </article>
+      </div>
+      <div class="acc-item">
+        <h3 class="acc-heading">
+          <button class="acc-trigger" type="button" id="visual3-trigger" aria-controls="visual3-panel" aria-expanded="false">
+            <span class="acc-index" aria-hidden="true"></span>
+            <span class="acc-label" data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual3.tab"></span>
+            <span class="acc-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <article class="acc-panel" id="visual3-panel" role="region" aria-labelledby="visual3-trigger" hidden>
+              <h4 class="acc-title" data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual3.heading"></h4>
+              <details class="code-box">
+                    <summary>
+                      <span data-text="projectsDetail.dataCenter.labels.code"></span>
+                      <span class="code-lang" data-text="projectsDetail.dataCenter.labels.language"></span>
+                    </summary>
+                    <pre><code data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual3.code"></code></pre>
+                  </details>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.visual"></h4>
+                <figure class="deck-shot">
+                  <img data-image="projectsDetail.dataCenter.sections.visuals.tabs.visual3.image" data-alt="projectsDetail.dataCenter.sections.visuals.tabs.visual3.imageAlt" alt="" loading="lazy">
+                </figure>
+              </div>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.description"></h4>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual3.description.0"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual3.description.1"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual3.description.2"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual3.description.3"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.visual3.description.4"></p>
+              </div>
+            </article>
+      </div>
+      <div class="acc-item">
+        <h3 class="acc-heading">
+          <button class="acc-trigger" type="button" id="extra-visual1-trigger" aria-controls="extra-visual1-panel" aria-expanded="false">
+            <span class="acc-index" aria-hidden="true"></span>
+            <span class="acc-label" data-text="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual1.tab"></span>
+            <span class="acc-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <article class="acc-panel" id="extra-visual1-panel" role="region" aria-labelledby="extra-visual1-trigger" hidden>
+              <h4 class="acc-title" data-text="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual1.heading"></h4>
+              <details class="code-box">
+                    <summary>
+                      <span data-text="projectsDetail.dataCenter.labels.code"></span>
+                      <span class="code-lang" data-text="projectsDetail.dataCenter.labels.language"></span>
+                    </summary>
+                    <pre><code data-text="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual1.code"></code></pre>
+                  </details>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.visual"></h4>
+                <figure class="deck-shot">
+                  <img data-image="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual1.image" data-alt="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual1.imageAlt" alt="" loading="lazy">
+                </figure>
+              </div>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.description"></h4>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual1.description.0"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual1.description.1"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual1.description.2"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual1.description.3"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual1.description.4"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual1.description.5"></p>
+              </div>
+            </article>
+      </div>
+      <div class="acc-item">
+        <h3 class="acc-heading">
+          <button class="acc-trigger" type="button" id="extra-visual2-trigger" aria-controls="extra-visual2-panel" aria-expanded="false">
+            <span class="acc-index" aria-hidden="true"></span>
+            <span class="acc-label" data-text="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual2.tab"></span>
+            <span class="acc-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <article class="acc-panel" id="extra-visual2-panel" role="region" aria-labelledby="extra-visual2-trigger" hidden>
+              <h4 class="acc-title" data-text="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual2.heading"></h4>
+              <details class="code-box">
+                    <summary>
+                      <span data-text="projectsDetail.dataCenter.labels.code"></span>
+                      <span class="code-lang" data-text="projectsDetail.dataCenter.labels.language"></span>
+                    </summary>
+                    <pre><code data-text="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual2.code"></code></pre>
+                  </details>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.visual"></h4>
+                <figure class="deck-shot">
+                  <img data-image="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual2.image" data-alt="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual2.imageAlt" alt="" loading="lazy">
+                </figure>
+              </div>
+              <div class="acc-block">
+                <h4 class="part-label" data-text="projectsDetail.dataCenter.labels.description"></h4>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual2.description.0"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual2.description.1"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual2.description.2"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual2.description.3"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual2.description.4"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual2.description.5"></p>
+                <p data-text="projectsDetail.dataCenter.sections.visuals.tabs.extraVisual2.description.6"></p>
+              </div>
+            </article>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADDITIONAL SOURCES -->
+  <section class="deck-slide" data-color="projectsDetail.dataCenter.sections.sources.color" aria-labelledby="sources-heading">
+    <header class="deck-bar">
+      <h2 id="sources-heading">
+        <button class="section-toggle" type="button" aria-expanded="false" aria-controls="sources-body">
+          <span data-text="projectsDetail.dataCenter.sections.sources.heading"></span>
+          <span class="section-toggle-icon" aria-hidden="true"></span>
+        </button>
+      </h2>
+    </header>
+    <div class="deck-body" id="sources-body" hidden>
+      <ul class="deck-dot-list deck-sources">
+        <li><a data-link="crusoeAbilene"></a></li>
+        <li><a data-link="openaiStargate"></a></li>
+        <li><a data-link="tigerweb"></a></li>
+        <li><a data-link="arcgisErcot"></a></li>
+        <li><a data-link="fractrackerData"></a></li>
+        <li><a data-link="matplotlibApi"></a></li>
+        <li><a data-link="w3Ast"></a></li>
+        <li><a data-link="w3Zlib"></a></li>
+        <li><a data-link="pythonDatetime"></a></li>
+      </ul>
+    </div>
+  </section>
+  </main>
+
+  <script src="site.js"></script>
+  <script>
+    // Read each section color from content.json into its slide.
+    function setupSectionColors(content) {
+      document.querySelectorAll("[data-color]").forEach(slide => {
+        slide.style.setProperty("--section-color", lookup(content, slide.dataset.color));
+      });
+    }
+
+    // Fold or unfold a section body from its header bar.
+    function setupSections() {
+      document.querySelectorAll(".section-toggle").forEach(toggle => {
+        const body = document.getElementById(toggle.getAttribute("aria-controls"));
+        toggle.addEventListener("click", () => {
+          const open = toggle.getAttribute("aria-expanded") !== "true";
+          toggle.setAttribute("aria-expanded", String(open));
+          body.hidden = !open;
+        });
+      });
+    }
+
+    // Open one accordion column at a time. Click or the arrow, Home, and End keys.
+    function setupAccordions() {
+      document.querySelectorAll("[data-accordion]").forEach(container => {
+        const triggers = Array.from(container.querySelectorAll(".acc-trigger"));
+        const panels = triggers.map(trigger => document.getElementById(trigger.getAttribute("aria-controls")));
+
+        function open(index, focus) {
+          triggers.forEach((trigger, i) => {
+            const active = i === index;
+            trigger.setAttribute("aria-expanded", String(active));
+            panels[i].hidden = !active;
+          });
+          if (focus) triggers[index].focus();
+        }
+
+        triggers.forEach((trigger, index) => {
+          trigger.addEventListener("click", () => open(index, false));
+          trigger.addEventListener("keydown", event => {
+            let next = null;
+            if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % triggers.length;
+            else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + triggers.length) % triggers.length;
+            else if (event.key === "Home") next = 0;
+            else if (event.key === "End") next = triggers.length - 1;
+            if (next === null) return;
+            event.preventDefault();
+            open(next, true);
+          });
+        });
+      });
+    }
+
+    start(content => {
+      setupSectionColors(content);
+      setupSections();
+      setupAccordions();
+    });
+  </script>
+</body>
+</html>
